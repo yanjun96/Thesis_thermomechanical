@@ -1,0 +1,144 @@
+\usepackage{graphicx}
+
+% TODO Add example
+\usepackage{algpseudocode}         % https://en.wikibooks.org/wiki/LaTeX/Algorithms#Typesetting_using_the_algorithmic_package
+\usepackage{algorithm}
+
+\usepackage{booktabs}
+\renewcommand\arraystretch{1.2}
+
+% Use parskip to remove paragraph indentation and add vertical space instead.
+% The 'parfill' option helps avoid uneven bottom spacing on pages.
+\usepackage[parfill]{parskip}
+
+\usepackage{pdfpages}            % For including PDF pages
+
+% TODO 0.96 stretch for A4
+\usepackage[font={footnotesize, sf, stretch=0.768},labelfont={bf}]{caption}
+\usepackage[caption=false,font={scriptsize, stretch=0.768},labelfont=sf,textfont=sf]{subfig}
+
+%\RequirePackage{setspace}
+%\setstretch{1.25}
+
+%\RequirePackage{caption}
+% \captionsetup[table]{font={stretch=1.2}}     %% change 1.2 as you like
+% \captionsetup[figure]{font={stretch=1.2}}
+
+% TODO Define a print option for sending to the printers
+
+\usepackage[
+    nogroupskip,
+    acronym,
+    toc,
+    shortcuts,
+    symbols,
+    %record,
+    %xindy
+  ]{glossaries-extra}
+
+\usepackage{glossary-longbooktabs}
+\setglossarystyle{index}
+\makeglossaries
+
+% TODO Define a print option for sending to the printers
+\glsdisablehyper  % Removes hyperlinks on defined terms and symbols
+
+% Redefine the glossary section heading to use the same font as chapter headings
+\renewcommand*{\glossarysection}[2][]{
+  \chapter*{#2}
+  \addcontentsline{toc}{chapter}{#2}
+}
+
+\makeindex % TODO Make example
+
+\usepackage[capitalise]{cleveref}  % Clever references to stuff.
+\crefname{equation}{}{}
+\Crefname{equation}{}{}
+\crefname{lstlisting}{listing}{listings}
+\Crefname{lstlisting}{Listing}{Listings}
+
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\usepackage{siunitx}
+\sisetup{
+    exponent-product=\cdot
+}
+\DeclareSIUnit\px{px}
+
+\usepackage{listings}
+\usepackage{lstfiracode} % https://ctan.org/pkg/lstfiracode
+\lstset{
+  language=Python,
+  style=FiraCodeStyle,   % Use predefined FiraCodeStyle
+  %backgroundcolor=\color{kth-lightgrey},  
+  basicstyle=\ttfamily\small,
+  numberstyle=\tiny\sffamily,
+  numbers=left,                    
+  numbersep=5pt,                   
+  showspaces=false,                
+  showstringspaces=true,
+  showtabs=false,                  
+  tabsize=2,
+  frame=single,
+  float
+}
+
+\usepackage[
+  style=numeric,sorting=none,
+  backend=biber, 
+  minbibnames=3, maxbibnames=3
+]{biblatex}
+
+\DeclareCiteCommand{\contribution}%[\mkbibfootnote]
+  {%
+   \nopagebreak[4]%
+   \boolfalse{citetracker}%
+   \boolfalse{pagetracker}%
+   \usebibmacro{prenote}
+  }%
+  {\begingroup
+   %\raggedbottom
+   %\interlinepenalty=10000
+   \sffamily\fontsize{11pt}{11pt}\selectfont%
+   \DeclareNameAlias{labelname}{given-family}%
+   \defcounter{maxnames}{99}%
+   \defcounter{minnames}{99}%
+   \textbf{\printfield{labeltitle}}, \nopagebreak[4]%
+   \textit{\printnames{labelname}}. 
+   \ifentrytype{article}{%
+      In \printfield{journaltitle}\printfield{booktitle}, %
+   }{}%sm
+   \ifentrytype{inproceedings}{%
+   In \printfield{journaltitle}\printfield{booktitle}, %
+  }{}%
+  \ifentrytype{incollection}{%
+   In \printfield{booktitle} (\printfield{series}), %
+  }{}%
+   \ifentrytype{patent}{%
+ 
+   \setlength{\emergencystretch}{3em}
+   \printfield{number}, % 
+   }{}%
+   \printfield{year}
+   \ifentrytype{online}{%
+
+\small\printfield{url} %
+    }{}%
+   %\setunit{\adddot\space}
+   %\usebibmacro{url+urldate}
+   \endgroup}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+
+\tikzset{
+    semithick/.style={line width=0.8pt},
+}
+
+\usepackage{csquotes} % Recommended by biblatex
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\BigO}[1]{\(\mathcal{O}\left(#1\right)\)}
+\newcommand{\di}{\mathrm{i}\mkern1mu} % imaginary i in roman and with correct spacing

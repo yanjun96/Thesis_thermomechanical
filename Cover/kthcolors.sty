@@ -1,0 +1,83 @@
+% Kth colors for Latex documents
+%
+% Riccardo Sven Risuleo  2016-09-06 11:05:40
+% Martin Isaksson 2024-10-16
+%
+
+%\NeedsTexFormat{LaTeX2e}[1994/06/01]
+\ProvidesPackage{kthcolors}
+%[2024-10-16 v1.1 Latex package with official KTH colors]
+
+\usepackage{xcolor}
+% Primary colors
+%\definecolor{kth-blue}{RGB/cmyk}{25,84,166/1,0.55,0,0}
+
+% Grafisk manual v 1.1 2024
+% Primary colors
+\definecolor{kth-blue}{RGB/cmyk}{0,71,145/1,0.7,0,0.12}
+\definecolor{kth-digitalblue}{RGB}{0,41,237}
+\definecolor{kth-navy}{RGB/cmyk}{0,0,97/1,0.95,0,0.43}
+\definecolor{kth-skyblue}{RGB/cmyk}{98,152,210/0.42,0.10,0,0.02}
+\definecolor{kth-sand}{RGB/cmyk}{235,229,224/0.09,0.09,0.12,0}
+\definecolor{kth-lightblue}{RGB/cmyk}{222,240,255/0.15,0,0,0}
+
+% Secondary colors
+\definecolor{kth-green}{RGB/cmyk}{77,160,97/0.72,0.13,0.75,0}
+\definecolor{kth-darkgreen}{RGB/cmyk}{13,74,33/0.75,0.05,0.75,0.7}
+\definecolor{kth-lightgreen}{RGB/cmyk}{199,235,186/0.27,0,0.36,0}
+
+\definecolor{kth-brick}{RGB/cmyk}{232,106,88/0.05,0.7,0.64,0}
+\definecolor{kth-lightbrick}{RGB/cmyk}{255,204,196/0,0.28,0.18,0}
+
+\definecolor{kth-grey}{RGB/cmyk}{165,165,165/0,0,0,0.45}
+\definecolor{kth-darkgrey}{RGB/cmyk}{50,50,50/0,0,0,0.90}
+\definecolor{kth-lightgrey}{RGB/cmyk}{230,230,230/0,0,0,0.15}
+
+
+% TODO Check or remove
+\colorlet{kth-red}{kth-brick}
+\colorlet{kth-lightred}{kth-lightbrick}
+\colorlet{kth-coolgray}{kth-lightgrey}
+%\definecolor{kth-red}{RGB/cmyk}{157,16,45/0,0.898,0.713,0.384}
+
+% Secondary colors
+%\definecolor{kth-lightblue}{RGB/cmyk}{36,160,216/0.833,0.259,0,0.153}
+%\definecolor{kth-lightred}{RGB/cmyk}{228,54,62/0,0.763,0.728,0.106}
+%\definecolor{kth-lightgreen}{RGB/cmyk}{176,201,43/0.124,0,0.786,0.212}
+% Tertiary colors (yet more colors)
+%\definecolor{kth-pink}{RGB/cmyk}{216,84,151/10,0.611,0.301,0.153}
+%\definecolor{kth-yellow}{RGB/cmyk}{250,185,25/0,0.26,0.9,0.0196}
+%\definecolor{kth-darkgray}{RGB/cmyk}{101,101,108/0.0648,0.0648,0,0.576}
+%\definecolor{kth-middlegray}{RGB/cmyk}{189,188,188/0,0.00529,0.00529,0.259}
+%\definecolor{kth-lightgray}{RGB/cmyk}{227,229,227/0.00873,0,0.00873,0.102}
+
+%\DeclareOption{gray}{\colorlet{gray}{kth-darkgray}}
+
+\DeclareOption{all}{
+% Primary colors
+\colorlet{blue}{kth-blue}
+%\colorlet{red}{kth-red}
+\colorlet{green}{kth-green}
+% Secondary colors
+\colorlet{lightblue}{kth-lightblue}
+%\colorlet{lightred}{kth-lightred}
+
+% Tertiary colors
+%\colorlet{pink}{kth-pink}
+%\colorlet{yellow}{kth-yellow}
+%\colorlet{gray}{kth-darkgray}
+%\colorlet{middlegray}{kth-middlegray}
+%\colorlet{lightgray}{kth-lightgray}
+}
+
+%\DeclareOption{light}{
+%\colorlet{blue}{kth-lightblue}
+%\colorlet{red}{kth-lightred}
+%\colorlet{green}{kth-lightgreen}
+%}
+
+
+%\DeclareOption*{\colorlet{\CurrentOption}{kth-\CurrentOption}}
+\ProcessOptions\relax
+
+\endinput

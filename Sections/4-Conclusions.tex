@@ -1,0 +1,48 @@
+\documentclass[../main.tex]{subfiles}
+ 
+\begin{document}
+
+The aim of this thesis is to conduct thermal analyses of the railway mechanical brake system to improve its reliability. The research method is mainly modelling and simulation. An analytical, numerical, and data-driven model has been developed to address different mechanical brake issues. The research questions and conclusions are outlined as follows: 
+
+\begin{itemize}
+    \item Question 1:
+    Why do freight trains equipped with composite brake blocks experience longer braking distances in winter? This issue has raised safety concerns in the Nordic countries.
+
+    \item Question 2:
+     How to accurately predict the temperature of the railway brake discs for passenger trains? Addressing this challenge is important to help design mechanical brake systems.
+     
+    \item Question 3:
+    How can simulation methods be facilitated to save time and cost? Is machine learning helpful in minimizing the need for these simulations?
+    
+\end{itemize}
+%
+Based on modeling and simulation work in comparison with experimental results, the following conclusions can be drawn:
+
+\begin{itemize}
+    \item Conclusion 1:
+     An analytical model has been developed to calculate the braking distances of freight trains equipped with ice covered brake blocks. The simulation results have been validated by comparing them with accident reports. This model indicates that the wettability of ice is the main reason contributing to the longer braking distances observed with composite brake blocks. Additionally, it explores other potential factors, such as ambient temperature, braking pressure, and axle loads. Increasing brake pressure, performing continuous braking, or developing a block material with low wettability can mitigate the long braking distance for freight trains in winter. 
+    
+    \item Conclusion 2:
+     A numerical model based on the finite element method has been developed to obtain the temperature of the brake disc. This transient, 3D model mainly solves heat transfer and elastic equations. The simulation results are validated with experimental results. This numerical model demonstrates that thermal expansion and wear phenomena significantly influence the maximum temperature of brake discs due to changes in the friction contact area. For the average temperature, thermal expansion and wear have a negligible impact.  This numerical model, which also includes penalty contact, based on the finite element method, is now open-source. 
+     
+    \item Conclusion 3:
+     A data-driven model, specifically Deep Neural Networks, has been developed to be compared with the finite element method regarding accuracy, computation time, and complexity. This small-scale, data-driven model outperforms the finite element method in all these aspects, demonstrating the potential of data-driven approaches in solving mechanical problems. While this deep learning model can not physically interpret, the accuracy largely depends on the quantity and quality of the measured data.
+      
+\end{itemize}
+
+
+\clearpage
+\subsection*{Future work}
+
+To improve the performance of the railway mechanical brake system related to thermal properties, the following work is necessary for further investigation:
+
+\begin{itemize}
+    \item Analytical model: Lab tests for block brakes with ice are required to validate the analytical model presented in Paper A. Then, more detailed material properties need to be collected for simulation, such as the compressive, shear, and adhesive strengths of ice. It is also important to investigate how ice accumulates on the surfaces of composite brake blocks. Finally, based on the above work, attention should be directed towards addressing the issue of long braking distances. A solution can be developed with a thorough understanding of the underlying causes of this problem.
+
+    \item Numerical model: More detailed material properties and boundary conditions are needed, such as the coefficient of friction and the braking pressure. Then, the stress and fatigue model can be further developed based on this thermal model. An adaptive mesh would be of interest, as it allows for increased mesh density in areas with significant errors, ultimately reducing total computational time. Furthermore, a comprehensive investigation of the contact algorithm is necessary to improve its reliability. 
+
+    \item Data-driven model: First, mode training data is needed to improve the accuracy of the model. Then, the neural network model in this thesis can only predict the average temperature. To predict the maximum temperature, the model needs to incorporate geometric factors. Last, obtaining training data for various real-world scenarios can be challenging. Thus, integrating finite element methods and deep neural networks could be a viable solution.
+    
+\end{itemize}
+
+\end{document}

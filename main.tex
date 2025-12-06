@@ -1,0 +1,213 @@
+%Template for the PhD Kappa at Machine Design, KTH, last update 16/4 2021
+\documentclass[10pt,twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage{nomencl}
+
+%\usepackage{showframe} %Typesetting help - Show a frame around text boxes
+\usepackage{subfiles} %To use subfiles for sections
+\usepackage{graphicx} %To insert images
+\usepackage[final]{pdfpages}
+\usepackage{afterpage}
+\usepackage[paperwidth=169mm, paperheight=239mm]{geometry}
+\usepackage{fancyhdr} %Fancy header
+\usepackage{textcomp}
+\usepackage{gensymb} %Degree symbol
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{siunitx} 
+\sisetup{scientific-notation=true}
+\usepackage{hyperref} %Handle URL links
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{amsmath}
+\usepackage[section]{placeins}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{CJKutf8}
+\usepackage{doi}
+
+\renewcommand*\familydefault{\sfdefault}
+\usepackage{epsfig}
+\usepackage{wrapfig}
+\usepackage[export]{adjustbox}
+\usepackage{caption}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\usepackage{sectsty}
+\usepackage{makecell}
+\usepackage{CJKutf8}
+\usepackage{xcolor}  % put this in your preamble
+\definecolor{darkblue}{RGB}{0,0,139}  %
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{1cm}
+\setlength{\TPVertModule}{1cm}
+
+% it is useful in appended papers
+\newcommand{\placetextbox}[3]{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \setbox0=\hbox{#3}% Put <stuff> in a box
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(\LenToUnit{#1\paperwidth},\LenToUnit{#2\paperheight}){\vtop{{\null}\makebox[0pt][c]{#3}}}%
+  }% 
+}%
+
+%Abbreviations: create an if strequal with a letter and the corresponding group. Items generated in the Nomenclature section will be placed in a list of abbreviations and sorted alphabetically
+\usepackage{etoolbox}
+\renewcommand\nomgroup[1]{%
+  \item[\bfseries
+  \ifstrequal{#1}{G}{Gear Parameters}{%
+  \ifstrequal{#1}{E}{Efficiency Parameters}{%
+  }}%
+]}
+
+%%Setup layout, page style, numbering at bottom etc.
+\fancypagestyle{IHA-fancy-style}{%
+  \fancyhf{}% Clear header and footer
+  \fancyhead[LE]{\slshape \leftmark}
+  \fancyhead[RO]{\slshape \rightmark}
+  \fancyfoot[LE,RO]{\thepage}% Custom footer
+  \renewcommand{\headrulewidth}{0pt}% Line at the header invisible, set to 0.4 for visible
+  \renewcommand{\footrulewidth}{0pt}% Line at the footer invisible
+}
+
+% Redefine the plain page style
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}% Line at the header invisible
+  \renewcommand{\footrulewidth}{0pt}% Line at the footer invisible
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{IHA-fancy-style}
+%Set margins
+
+%% origin one, with a different margin for print
+%\geometry{outer=18mm,inner=36mm,top=30mm,bottom=30mm}
+%% new one, same margin for easy reading in computer
+\geometry{outer=27mm,inner=27mm,top=30mm,bottom=30mm}
+
+%Adjust head height
+\setlength{\headheight}{14pt}
+%Set chapter font size
+\chapternumberfont{\Large} 
+\chaptertitlefont{\LARGE}
+
+%Set graphics path
+\graphicspath{{Figures/}{../Figures/}}
+
+\usepackage[backend=bibtex, sorting=none]{biblatex}
+\addbibresource{references.bib} %reference related
+\addbibresource{references-2.bib}
+\usepackage{lmodern} %Set lmodern Sans Serif font
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   T I T L E   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%Start of the document
+\begin{document}
+
+\includepdf[pages=-]{Cover/cover.pdf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\frontmatter
+\chapter*{Abstract}
+\thispagestyle{empty}
+\subfile{Sections/0-Abstract.tex}
+%List of Keywords
+\begin{table}[b!] \small
+\begin{tabular}{lr}
+    \textbf{Keywords}\\
+    heat transfer, finite element method, contact, wear, tread and disc brakes, rail vehicles
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\vspace*{2cm}
+\section*{Sammanfattning}
+\thispagestyle{empty}
+\subfile{Sections/00-Sammanfattning.tex}
+%List of Keywords
+\begin{table}[b!] \small
+\begin{tabular}{lr}
+    \textbf{Nyckelord}\\
+    Värmeöverföring, finita elementmetoden, kontakt, slitage,\\
+    bromsbelägg och skivbromsar, spårfordon
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Preface}
+\subfile{Sections/000-Preface.tex}
+
+\newpage
+\section*{Acknowledgement}
+\subfile{Sections/ack}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section*{List of appended papers}
+\subfile{Sections/ListAppPapers-4.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Division of work between authors}
+\subfile{Sections/DivisionOfWork-5.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\clearpage{\pagestyle{empty}\cleardoublepage} %Clears page header/footer if empty page.
+\tableofcontents
+\addcontentsline{toc}{chapter}{{Contents}}  %  create a bookmark in pdf
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\clearpage{\pagestyle{empty}\cleardoublepage} %Clears page header/footer if empty page.
+\subfile{Sections/Nomenclature-6.tex}
+\newpage
+\clearpage{\pagestyle{empty}\cleardoublepage} %Clears page header/footer if empty page.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  M A I N B O D Y %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\mainmatter
+\part{Overview}
+
+\mainmatter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+\subfile{Sections/1-Introduction.tex}
+\clearpage{\pagestyle{empty}\cleardoublepage} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Methods}
+\subfile{Sections/2-Method.tex}
+\clearpage{\pagestyle{empty}\cleardoublepage} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Results and discussion}
+\subfile{Sections/3-Results and discussion.tex}
+\clearpage{\pagestyle{empty}\cleardoublepage} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Conclusions and future work}
+\subfile{Sections/4-Conclusions.tex}
+\clearpage{\pagestyle{empty}\cleardoublepage} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Bibliography
+\printbibliography[title={References}]
+\addcontentsline{toc}{chapter}{References} %add references on content
+\clearpage{\pagestyle{empty}\cleardoublepage} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Appended papers}
+%\renewcommand{\thechapter}{\Alph{chapter}}
+%Appended papers, place the appended papers in the folder "Papers" and input title and authors. Under the includepdf select the pdf and set the page number to correctly match the document. Temporary close since we do not need it now.
+\subfile{Sections/Appended-papers-12.tex}  
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+
+\end{document}
+

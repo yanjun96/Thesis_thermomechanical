@@ -1,0 +1,215 @@
+\documentclass[../main.tex]{subfiles}
+\usepackage{graphicx}
+ 
+\begin{document}
+
+\section{Background}\label{sec:rq}
+
+Expanding renewable energy sources and enhancing the energy efficiency of existing systems can significantly reduce carbon emissions. One effective approach to improving energy efficiency is to encourage public transport, as transportation accounts for approximately 25\% of total global energy consumption \cite{iea_world_2023}. Public transport uses less energy and occupies less space than private vehicles. 
+
+For example, as illustrated in Figure \ref{fig:vehcile_compare}, the carbon emissions from trains can be as low as one-fifth of those from private cars. On average, there are about 1.5 people in each car, which means that to transport 60 people, 40 vehicles would be needed, requiring 570 m² of public space. The emissions for this arrangement are 0.15 kg CO\(_2\) per passenger per kilometer. In contrast, a metro carriage, which is 50\% full, can carry 60 people using only 146 m² of space, with carbon emission reduced to 0.03 kg CO\(_2\) per passenger per kilometer. Except for the vehicle size, as for the land use, the rail has more substantial long-term benefits than roads \cite{borjesson_land-use_2014}.
+
+\begin{figure}[htbp]  
+  \centering          
+  \includegraphics[width=0.65\textwidth, trim={0 10 420 50}, clip]{Figures/introduction/energy_compare.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{ The space occupancy of trains is approximately 25\% compared to private cars.}
+  \label{fig:vehcile_compare}   
+\end{figure}
+
+The railway system currently accounts for 8\% of the world's passenger transport and 7\% of freight transport, while consuming only 2\% of the total transport energy \cite{board_work_2022}, \cite{iea_future_2019}. Due to its low energy consumption, France has imposed a ban since May 2023 on certain short domestic flights that can be completed by high-speed rail (TGV) under 2.5 hours. This measure aims to reduce the country's carbon emissions from transportation by 3\%. For short distances, specifically those under 500 km, high-speed trains are the most sustainable transportation option. These trains operate at speeds exceeding 250 km/h.
+
+Many countries are actively planning or constructing high-speed rail systems to enhance transportation capacity and reduce energy consumption, especially in densely populated areas. Canada aims to connect Toronto to Montreal in 3 hours \cite{noauthor_canada_2025}; In the United States, there are plans to link San Francisco and Los Angeles in under 3 hours \cite{california_about_nodate}; Morocco is also working on a 430 km line that would connect Tangier to Marrakech \cite{noauthor_hm_2025}, again in under 3 hours. 
+
+\begin{figure}[htbp] 
+  \centering         
+  \includegraphics[width=1\textwidth]{Figures/introduction/high_speed_train.png} 
+  \captionsetup{justification=centerlast}  
+  \caption{China's high-speed trains are projected to handle over 4 billion passenger trips in 2024. These trains operate at speeds ranging from 250 to 350 km/h. As of 2024, the overall high-speed rail network spans more than 42,000 kilometers with an ambitious goal to expand to 70,000 kilometers \cite{_chinas_nodate}. Photo by Junlin.}
+  \label{fig:high speed trains}    
+\end{figure}
+
+\begin{figure}[htbp] 
+  \centering         
+  \includegraphics[width=1\textwidth]{Figures/introduction/green_cargo.png} 
+  \captionsetup{justification=centerlast}  
+  \caption{ Green Cargo, a Swedish company, transported 20 million tonnes of goods in 2024 via their freight trains. Photo from the Green Cargo website.}
+  \label{fig:freight train}    
+\end{figure}
+
+Rail vehicles are being developed to operate at higher speeds and carry higher axle loads, which enhances transport capacity and reduces energy consumption. Figure \ref{fig:high speed trains} shows high-speed trains in China, whose operating speed usually exceeds 300 km/h. These trains continuously improve competitiveness compared to road vehicles and airplanes. Furthermore, magnetic levitation(maglev) trains or hyperloop vehicles can achieve speeds of up to 500 km/h. Figure \ref{fig:freight train} depicts a freight train in Sweden, which transported more than 20 million tonnes of goods in 2024. These freight trains aim to enhance reliability and efficiency, and one effective approach is to increase axle loads. However, higher speed and higher axle loads require upgrades to rail vehicles, including improvements to running gear, carbody structure, propulsion systems, braking systems, and control systems.  
+
+Braking refers to the process of controlling an object's velocity by reducing its motion. Rail vehicles require an effective braking system to stop at their destination or to control speed while negotiating curves. The braking system is one of the primary subsystems of rail vehicles, and a reliable braking system is essential for operational safety under various conditions. Factors such as the type of brake, brake material, structure, energy dissipation, and working conditions all influence braking performance. 
+
+\begin{figure}[htbp] 
+  \centering         
+  \includegraphics[width=1\textwidth, trim = {140 600 140 100}, clip]{Figures/introduction/brake_structure.pdf} 
+  \captionsetup{justification=centerlast}  
+  \caption{Brake types of rail vehicles}
+  \label{fig:brake_type}    
+\end{figure}
+
+The brake system can be classified based on adhesion \cite{knothe_rail_2017}. Adhesion refers to the friction between the drive wheels and the steel rail. The adhesion coefficient represents the maximum or limiting ratio of the tangential force produced by a rolling drive wheel (i.e., a wheel that is not locked) to the normal force acting on the wheel at the track interface. Figure \ref{fig:brake_type} illustrates the classification of brake systems according to adhesion. Adhesion-dependent brakes include mechanical and electrical brake systems. In contrast, adhesion-independent brakes encompass magnetic \cite{pei_application_2013}, eddy current \cite{putra_mini_2021}, and aerodynamic brake systems \cite{takami_development_2020}. For train brake systems, a significant portion of the braking force relies on adhesion. 
+
+Among the various types of adhesion brakes, the mechanical brake is the most robust. It serves as a crucial safety feature in emergencies as it is a fail-safe design, which means that braking is performed even when a system component fails. The mechanical brake operates by converting the kinetic energy of a railway vehicle into thermal energy through friction between contact pairs. The force for the brake components is generated by a pneumatic system, which has been in use for more than 150 years and is the standard technology for rail vehicles. Currently, there are projects underway to develop air-free brake systems, which aim to reduce the weight, space, and energy consumption associated with traditional pneumatic brake systems \cite{noauthor_air-free_nodate}. At present, pneumatic-powered mechanical brakes remain the dominant type in use \cite{pfaff_railway_2025}. 
+
+Mechanical brakes can be categorized into block brakes and disc brakes based on various friction contact pairs \cite{andersson_rail_2016}.
+
+%% trim = {220 170 350 220}, trim = {0 0 0 0}
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim = {230 170 550 220}, clip]{Figures/introduction/disc_tread_brake.pdf}
+    \end{subfigure}
+    \hspace{0.02\textwidth}
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim = {0 0 500 0}, clip]{Figures/introduction/real_brake2.pdf} 
+    \end{subfigure}
+    \captionsetup{justification=centerlast} 
+    \caption{Block brakes are mainly used for freight trains due to their simple structure and low cost}
+    \label{fig:block brake}
+    
+\end{figure}
+
+Figure \ref{fig:block brake} illustrates block brakes, one of the most commonly used braking systems in railway vehicles. The braking action occurs due to the frictional force generated between the brake blocks and wheel treads. Block brakes are also known as tread brakes. The advantages of block brakes include 
+
+\begin{itemize}
+    \item A simple structure that is robust and reliable.
+    \item Low cost and easy maintenance.
+    \item Good adhesion performance between the wheel and the rail, as they help to clean dirt from the wheel tread.
+\end{itemize}
+%
+The disadvantages of block brakes include 
+\begin{itemize}
+    \item Limited brake power. Therefore, they are generally used for freight trains traveling at speeds up to 140 km/h \cite{voortman_thermomechanics_2024}.
+    \item Increased wear on the wheels due to friction heat reduces the hardness of the wheel. Particularly when using composite material brake blocks due to the low thermal conductivity.
+    \item High noise level when using cast iron brake blocks. However, composite material blocks operate quietly \cite{petersson_noise-related_2000}
+    \item The need for frequent replacement of brake blocks, especially for long, heavy freight trains.
+    \item Long brake lag resulting from slow air velocity in the brake pipes.
+\end{itemize}
+
+In Europe, cast iron brake blocks are known to produce loud noises, which has led to a requirement for replacement with composite materials \cite{noauthor_commission_2014}. Research on block brakes primarily focuses on reducing wear on brake pads \cite{vernersson_railway_2019}, minimizing heat transfer to the wheel \cite{wasilewski_frictional_2020}, reducing brake lag \cite{wu_freight_2021}, and decreasing the overall weight of the block brake system to minimize energy usage \cite{tan_evaluation_2022}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim = {450 170 370 220}, clip]{Figures/introduction/disc_tread_brake.pdf}
+    \end{subfigure}
+    \hspace{0.02\textwidth}
+    \begin{subfigure}{0.35\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, trim = {475 0 0 0}, clip]{Figures/introduction/real_brake2.pdf} 
+    \end{subfigure}
+    \captionsetup{justification=centerlast} 
+    \caption{Disc brakes are mainly for passenger trains because of their high thermal capacity.}
+    \label{fig:disc brake}
+    
+\end{figure}
+
+Figure \ref{fig:disc brake} is a disc brake, mainly used for passenger trains. Braking is achieved through the friction force between the brake pads and the discs. Brake discs can be categorized into two types: axle-mounted and wheel-mounted. One of the main advantages of disc brakes is their ability to dissipate a large amount of brake energy \cite{rashid_overview_2014}, which is challenging for block brakes. The advantages of disc brakes include
+
+\begin{itemize}
+    \item No thermal stress on the wheel, as thermal stress is applied to the discs.
+    \item High thermal capacity, making them suitable for high-speed trains traveling more than 140 km/h.
+    \item Simple control, robust design, and increased reliability.
+    \item Reduced noise levels, as the brake pad materials can consist of a resin composite, which ensures gentle contact with the brake discs.
+\end{itemize}
+%
+Disadvantages of disc brakes include
+\begin{itemize}
+    \item A significant impact on comfort and stability because it is an unsprung mass, which is also heavier than the block brakes.
+    \item More expensive and require complex maintenance since they are mounted on axles or wheels. 
+\end{itemize} 
+Current research on disc brakes mainly focuses on: reducing the maximum temperature of brake discs because high temperatures induce thermal cracks and reduce the coefficient of friction \cite{wasilewski_frictional_2020} \cite{wu_thermal_2016}; From an energy perspective, decreasing the weight of brake discs is important to minimize energy consumption and to improve the overall dynamic performance of the vehicle \cite{tan_evaluation_2022}; Reducing particle emission, as disc brakes contribute significantly to pollution in the metro system \cite{piscitello_non-exhaust_2021}.
+
+Block and disc brakes operate on the principle of friction, which generates heat; therefore, the temperature of the wheels or brake discs increases. This temperature increase is crucial because it affects the performance of the brake components. When the temperature of the discs increases, the coefficient of friction generally decreases, leading to a reduction in braking force. If train wheels are subjected to high temperatures, such as 300 $^{\circ}\text{C}$, the wheel hardness decreases, making them more susceptible to damage \cite{teimourimanesh_thermal_2016} \cite{teimourimanesh_thermal_2016-1}. 
+
+One of the key design goals of mechanical railway brake systems is to reduce the maximum temperature of brake components \cite{wasilewski_frictional_2020} \cite{rashid_overview_2014}. To achieve this objective, various designs and advanced materials are being explored, including different configurations of cooling fins and materials with high thermal capacity and conductivity. It is essential to investigate and assess the thermal performance of these designs. However, experimental testing is costly and limited in its ability to reveal some details, such as the maximum temperature and the precise location of stress occurrence \cite{international_union_of_railways_uic_2010}. Simulation serves as an imitation of a system that is relatively cost-effective and can provide unique insights into specific details. By utilizing simulation, costs can be minimized, and the overall design process can be streamlined. The main challenge with simulation lies in obtaining reliable results or improving accuracy, especially with the numerous modeling assumptions involved.
+
+
+
+\section{Research questions and limitations }\label{sec:rq}
+
+This research focuses on the thermo-mechanical analysis of railway brake systems through modeling and simulation. The aim is to develop models that help understand various thermal-related issues associated with mechanical brakes. These issues include safety, performance, and cost considerations for railway mechanical brakes. The hierarchy of these perspectives is illustrated in Figure \ref{fig:design}. This research aims to contribute to the development of a safe and reliable mechanical brake system for railways.
+
+\begin{figure}[htbp]  
+  \centering          
+  \includegraphics[width=0.55\textwidth, trim = {200 100 230 130}, clip]{Figures/introduction/safety_cost.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Design perspectives of the railway mechanical brake system}
+  \label{fig:design}   
+\end{figure}
+
+
+\subsection{Research questions} \label{sec:research_questions}
+
+\begin{figure}[htbp]  
+  \centering          
+  \includegraphics[width=0.9\textwidth]{Figures/introduction/Research_question_vertical.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Thesis organization}
+  \label{fig:thesis_structure1}   
+\end{figure}
+
+To address the thermal issues related to the railway mechanical brake system, several industry challenges are highlighted, as shown in Figure \ref{fig:thesis_structure1}. The research questions are summarized as follows:
+
+\begin{enumerate}
+    \item \textbf{Why do freight trains with composite brake blocks have longer braking distances in winter? This is a safety-related issue that has recently emerged in Nordic countries.}
+
+    The International Union of Railways (UIC) requires European wagons to be equipped with composite brake blocks instead of cast iron blocks to minimize noise, as outlined in EU Regulation NO 1304/2014 \cite{noauthor_commission_2014}. However, some Nordic railway operators have reported that wagons fitted with composite brake blocks exhibit poor braking performance \cite{european_union_agency_for_railways_safety_2017}\cite{heikkila_composite_2018}. 
+    
+    This issue becomes particularly pronounced at temperatures below -15 ℃ \cite{pelcastre_tribological_2021} and low speeds \cite{schroeder_task_2020}, such as during shunting work. To prevent severe accidents, such as crashes, some trains are compelled to reduce their speed, which further exacerbates the collapse of the wagon load system. According to Trafikverket, Sweden's transport agency, a simulation indicates that if the speed of Swedish wagons decreases from 100 km/h to 80 km/h, 4 billion tonne-kilometers of freight transport per year will shift from rail to road and sea. This shift represents a 15\% reduction in rail transport within Sweden \cite{schroeder_task_2020}. Additionally, the adjustments required in train schedules during winter necessitate significant changes in factory production. The overall impact for Sweden is estimated to be nearly 300 million euros per year. 
+    
+    Several past stop signal accidents have happened, although none have resulted in injuries. Investigations have begun \cite{schroeder_task_2020}\cite{larsson_swedish_2018}\cite{vernersson_swedish_2020}\cite{vernersson_swedish_2021}. The dominant explanation for these accidents is the low thermal conductivity of composite brake blocks, which requires additional time to melt the ice and snow surrounding the brake blocks \cite{heikkila_composite_2018}. However, this explanation raises a question: where does the friction heat come from? If friction heat is generated from the contact between the wheel and brake blocks, the braking should work. Therefore, there may be other explanations. In light of this, \textbf{Paper A} work has been conducted. The analytical model in \textbf{Paper A} proves that wettability is the primary reason for the longer braking distances of composite brake blocks. 
+    
+    
+    \item \textbf{Why does the simulated temperature of brake discs differ significantly from experiments? This issue emerges during the brake system design process.}
+
+    The friction between the brake pads and brake discs generates heat during braking, which increases the temperature of the brake discs and can even result in sparks. These sparks have the potential to ignite forest fires \cite{jonatan_gustafsson_how_2023}\cite{nezval_vegetation_2022}. A high brake disc temperature can lower the coefficient of friction \cite{Saffar2010}, compromising braking performance and increasing wear on the braking systems \cite{rashid_overview_2014}\cite{thuresson_influence_2004}. High temperatures also create considerable thermal stress, which induces thermal cracks on the brake discs \cite{wang_crack_2019}\cite{kim_fatigue_2010}. To mitigate these negative effects, it is essential to study the generation and dissipation of friction heat to be able to optimize the design with respect to temperature increase. 
+    
+    Utilising reliable and accurate simulation models during the early design phase can lead to significant cost savings. However, if there is a notable discrepancy between the simulations and the experimental data, the models may need to be revised. Such discrepancies can arise from issues with the input data, the solvers used, or post-processing \cite{yevtushenko_fem-modeling_2010}\cite{wasilewski_frictional_2020}\cite{deressa_thermal_2021}. One important factor is simulation assumptions, such as the contact area is unchanged \cite{Wang2019CrackDisc}\cite{wang_temperature_2019}, ignoring wear, or heat flux not based on friction \cite{Belhocine2020AModel}. According to \cite{dufrenoy_prediction_1995}, wear and thermal expansion influence the contact area, thus affecting the heat input. However, there are not enough 3D, transient models that can clearly present the thermal expansion and wear effect on the evolution of the contact area. \textbf{Paper B} and \textbf{C} offer comprehensive modelling approaches, which developed a transient, 3D thermal model. The simulation result of this open-source FEM model is validated against experimental tests. 
+    
+    \item \textbf{How to make the simulations even more time and cost efficient? Is machine learning helpful in reducing these simulations? These issues emerge when using FEM for simulation.}
+    
+    In the above research, Papers B and C employ the FEM, which allows for efficient computations due to the implicit method. However, for very small time steps and element sizes, the computational cost can still become significant.Some studies use 2D \cite{Teimourimanesh2016ThermalApplications}\cite{abbasi_temperature_2013} models to mitigate this issue. 
+    
+    Recently, using machine learning(ML) to integrate it into the FEM process \cite{nath_application_2024} has gained popularity, including meshing \cite{sprave_evaluating_2021}, material modelling \cite{bohringer_strategy_2023}, the solver phase \cite{aristotelous_adlgm_2023}, and post-processing \cite{oishi_finite_2021}. All of these process is a combination of FEM and ML. But what about cases with adequate data, although rare? How about accuracy and computational time? Would machine learning be beneficial in addressing this challenge? In what scenarios is machine learning preferred? Additionally, what are the effects on accuracy, computational cost and complexity? \textbf{Paper D} addresses these questions by comparing traditional FEM and machine learning approaches to simulate the temperatures of a brake disc. 
+
+    
+\end{enumerate}
+
+The research method incorporates simulation and experiments, with a focus on modelling and simulation. 
+
+
+\subsection{Research limitations}
+
+Due to limited time and resources, this research has the following limitations:
+\begin{enumerate}
+    \item Not all simulation results have been validated because of a lack of experimental sources. For example, in \textbf{Paper A}, the analytical model is validated based on general accident characteristics of reports rather than on a dedicated experiment. For work in \textbf{Papers B, C, and D}, limited experimental data are available.    
+    
+    \item During the modelling process, several assumptions were made in \textbf{Papers A, B, C, and D}, which may induce errors. For example, some material properties, such as thermal conductivity and specific heat capacity, are assumed to be constant for simplification. This approach is adopted because these parameters are difficult to obtain, and their impact is considered much less significant compared to the numerical algorithm. 
+        
+    \item For the data-driven model discussed in \textbf{Paper D}, the model has a small amount of training data due to expensive experiments. This scarcity may have resulted in significant errors. However, the algorithm remains consistent and can efficiently handle larger datasets in the future.
+    
+\end{enumerate}
+
+
+\section{Thesis structure}\label{sec:ts}
+The structure of this thesis is as follows:
+
+\begin{itemize}
+    \item Chapter 1 is the introduction. This chapter highlights the significance of railway mechanical brakes and discusses various thermal issues associated with mechanical brakes. It also outlines the research questions and limitations of this thesis. 
+    
+    \item Chapter 2 is about the methodologies. This chapter details the modelling and experimental approaches used in the research. It covers various modelling methods, mainly focusing on the finite element method and artificial neural networks.
+    
+    \item Chapter 3 presents the simulation results and the discussion. This chapter explains why composite brake blocks result in longer braking distances during winter, and models the temperatures of the brake discs. Several key phenomena, such as thermal expansion and wear, are summarised.
+
+    \item Chapter 4 draws conclusions and outlines further research on this topic.
+    
+\end{itemize}
+
+
+\end{document}

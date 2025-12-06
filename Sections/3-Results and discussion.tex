@@ -1,0 +1,159 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Results and discussion}
+
+This chapter presents the simulation results of mechanical railway brake systems concerning safety, performance, and cost. Specifically, it discusses three research questions as shown in Figure \ref{fig:thesis_structure}: why composite brake blocks lead to longer braking distances, how to model the temperatures of the brake discs, and how to reduce computational costs.
+
+\begin{figure}[htbp]  
+  \centering          
+  \includegraphics[width=0.9\textwidth]{Figures/introduction/Research_question_vertical.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Thesis organization}
+  \label{fig:thesis_structure}   
+\end{figure}
+
+\subsubsection*{Paper A:} \textit{Study on the braking distance of composite brake blocks covered with ice for freight trains in winter} \\
+
+This research addresses a safety issue of block brakes in freight trains. Specifically, some Scandinavian freight trains equipped with composite brake blocks have experienced unexpectedly long braking distances in winter. To address this issue, this paper develops an analytical thermal model. This model links ice strengths and friction heat, helping to explain when ice is removed and how this affects the coefficient of friction between the brake pads and the wheels. The model takes various inputs, including the initial speed of the freight train, ambient temperature, ice thickness, braking pressure, and load mass. The output of the model is the braking distance. Multiple scenarios have been studied to understand the impact of these factors on braking performance. 
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.65\textwidth, trim={110 240 100 240}, clip]{Figures/results/A/temperature.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Braking distance against ambient temperatures}
+  \label{fig:A_temper}   
+\end{figure}
+
+Figure \ref{fig:A_temper} is the braking distance against ambient temperature. The result indicates that a lower ambient temperature leads to longer braking distances. This is because at low temperatures, more friction heat is needed to melt the ice. This finding aligns with previous data on traffic accidents, which shows that most of the previous signal accidents occurred in cold weather conditions, specifically below -15 $^\circ\mathrm{C}$.
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.65\textwidth, trim={100 240 90 240}, clip]{Figures/results/A/speeds.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Braking distance against initial speeds}
+  \label{fig:A_speed}   
+\end{figure}
+
+
+Figure \ref{fig:A_speed} is the braking distance against the initial speeds. The figure shows that more time is needed to remove the ice when the initial speed is low. This is because higher initial speeds contribute to a greater friction heat flux. This simulation result helps explain why most accidents occur at lower speeds, particularly in the range of 10 to 20 km/h.
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.65\textwidth, trim={110 240 100 240}, clip]{Figures/results/A/pressure.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Braking distance against braking pressures or loads}
+  \label{fig:A_pressure}   
+\end{figure}
+
+Figure \ref{fig:A_pressure} is the braking distance against braking pressure or axle loads. The braking pressure varies depending on the axle load. The results show that an empty wagon or low brake pressure results in a long braking distance. The reason is that a lower brake pressure cannot provide a high friction flux, which means that ice takes longer to be cleared compared to situations with higher brake pressure or full loads. This simulation aligns with accident reports, which indicate that most accidents involve empty wagons.
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.5\textwidth]{Figures/results/A/crumbled_surface.png} 
+  \captionsetup{justification=centerlast} 
+  \caption{Composite brake blocks have a crumpled problem while cast iron doesn't} 
+  \label{fig:A_wet}  
+\end{figure}
+
+In general, the simulation results indicate that thicker ice, lower ambient temperature, and lighter loads induce longer braking distances for composite brake blocks. It also reveals that wettability, rather than thermal conductivity, is the main reason why composite brake blocks perform worse than cast irons in winter. The good wettability of the composite material allows ice to form more easily on the brake pads. As shown in Figure \ref{fig:A_wet}, the composite brake blocks absorb significant amounts of water, and as this water transitions to ice, it increases volume. This may contribute to the crumbling of the blocks. Based on the above findings, it is recommended to use conditioning brakes, apply high brake pressure, and maintain small clearances between the wheel and the brake block to minimize braking distances.
+
+
+\subsubsection*{Paper B:} \textit{Influence of thermal expansion and wear on the temperatures and stresses in railway disc brakes}\\
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/B/pad_deformatiion.png} 
+  \captionsetup{justification=centerlast} 
+  \caption{Deformation of brake pad, the disc deformation is neglected}
+  \label{fig:B_pad}
+\end{figure}
+
+This research investigates how to accurately model the temperatures of disc brakes because temperature affects braking performance significantly. To address this issue, this paper develops a numerical thermo-mechanical model based on the finite element method (FEM). It examines thermal expansion and wear, which is often neglected in existing studies. Figure \ref{fig:B_pad} is the deformation of the brake pad, which results in limited friction contact. This limited contact, in turn, causes the formation of hot spots, as shown in Figure \ref{fig:B_disc}. 
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.6\textwidth]{Figures/results/B/deformation.png}  
+  \captionsetup{justification=centerlast} 
+  \caption{Hot spot of brake disc is induced by the limited contact area} 
+  \label{fig:B_disc}
+\end{figure}
+
+The simulation addresses different methods of heat flux input, considering thermal expansion and wear in three distinct cases. The first case excludes both thermal expansion and wear, making it the simplest and widely used approach. The second case incorporates thermal expansion while omitting wear, representing a typical three-dimensional FEM model. Finally, the third case accounts for both thermal expansion and wear. The simulation results, generated using commercial software, are validated against experimental data. 
+
+The results indicate that there is only a slight difference of 10\% in the average temperature of brake discs between the three methods. However, the difference in maximum temperatures can reach 257\%. In terms of equivalent stresses, the difference can be as high as 3500\%. The reason for these variations is related to the friction contact areas. In the first case, there is full contact between the two bodies. In contrast, the second case has the smallest contact area since it considers only thermal expansion. In this scenario, the friction contact part undergoes deformation, leading to a reduction in the area through which heat is input. As a result, the friction heat concentrated on this smaller area causes a significant increase in temperature, subsequently leading to further thermal expansion. The third case, which incorporates both thermal expansion and wear, presents a more realistic scenario. Its maximum temperature falls between those of the first and second cases due to wear, which reduces the contact plateau and increases the contact areas.
+
+
+\subsubsection*{Paper C:} \textit{A thermal model with frictional contact and wear based on the finite element method}\\
+
+Paper B uses commercial software to perform simulations. However, commercial software tends to be unstable and results in longer simulation times. It operates like a black box, providing limited transparency regarding its processes. To improve the computational speed and go deeper into the modeling, a thermo-mechanical model has been developed on an open-source platform. This approach offers greater control over the simulations.
+
+This FEM model, developed using the open-source library FEniCSx, solves the heat transfer and elastic equations. The weak forms of these equations are derived and incorporated to account for contact and wear. This three-dimensional model is capable of simulating thermal expansion, stresses, and heat flux. The implicit method is used to handle the time step, ensuring that the solution is unconditionally stable. Before conducting case studies, the model needs validation. This validation includes time step and mesh sensitivity analysis, as well as comparisons with experimental data.
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/C/T_ave_vs_dt.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Time steps against temperatures at point 1} 
+  \label{fig:c_dt}
+\end{figure}
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/C/ave_T_vs_dof.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Mesh size against temperatures at point 1} 
+  \label{fig:c_dx}
+\end{figure}
+
+Figure \ref{fig:c_dt} shows time steps against temperatures at a specific point(point A in paper B) in the brake disc. The result indicates that temperature convergence occurs for time steps smaller than 0.16 seconds. Therefore, for time step sensitivity analysis, a time step of 0.16 seconds is acceptable. Figure \ref{fig:c_dx} shows the degree of freedom(DOF) against temperatures. The number of DOFs is obtained from the element size. Based on this simulation result, it can be concluded that the simulation should exceed one million DOF because then the mesh size doesn't significantly affect the error.
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.8\textwidth]{Figures/results/C/T_sim_exe.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Simulation result against experimental result} 
+  \label{fig:c_experiment}
+\end{figure}
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/D/fem_p_rmse.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{With manipulated brake pressure, the error reduced a lot}
+  \label{fig:c_man_presure}
+\end{figure}
+
+Figure \ref{fig:c_experiment} presents the FEM results against experimental data. The root mean square error(RMSE) is around 23.4 $^\circ \text{C}$. Before the 20 second mark, there is a significant discrepancy between the FEM results and experimental data. This is perhaps because of the challenge of obtaining accurate values for one of the boundary conditions: braking pressure. Using a manipulated brake pressure, the RMSE can be reduced to 8.6 $^\circ \text{C}$, as presented in Figure \ref{fig:c_man_presure}. Additionally, while many boundary conditions, such as material properties, are difficult to ascertain, they are crucial to ensuring the accuracy of the FEM model.
+
+Overall, the FEM simulation results demonstrate that this FEM model is accurate, stable, and efficient. This thermomechanical FEM model is open source, offering complete freedom for further development.
+
+
+\subsubsection*{Paper D:} \textit{Predicting Railway Disc Brake Temperature: A Comparison Between Finite Element and Deep Learning Method}\\
+
+Papers B and C use the FEM, which is a robust method but requires a significant number of inputs, such as material properties and vehicle operation data. Obtaining some of these inputs can often be challenging. Machine learning might offer an alternative solution. Paper D presents a comparative study of FEM and Deep Neural Networks (DNNs) for predicting the temperature of railway disc brakes. 
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/D/machine_12.1.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Machine learning result against experimental result}
+  \label{fig:d_temperature}
+\end{figure}
+
+\begin{figure}[h!]  
+  \centering          
+  \includegraphics[width=0.7\textwidth]{Figures/results/D/t_compare.pdf}  
+  \captionsetup{justification=centerlast} 
+  \caption{Computation time comparison between machine learning and FEM}
+  \label{fig:d_time}
+\end{figure}
+
+Prediction accuracy, computational time, and model complexity have been evaluated. As shown in Figure \ref{fig:d_temperature} and \ref{fig:d_time}, the results show that DNNs outperform FEM in all three areas. DNNs achieve a lower root mean square error (12.1 °C vs. 23.4 °C), significantly reduced computation time (3 minutes vs. 104 minutes), and require fewer input parameters (fewer than 20 20 vs. over 115). 
+
+While DNNs demonstrate high efficiency and suitability for small-scale mechanical engineering applications, they lack physical interpretability and are highly dependent on the quality and quantity of training data. However, the comparison has only focused on the average temperature of the brake disc. The maximum temperature was not captured by these DNNs. Maybe combining FEM and DNNs can give even better results.
+
+
+
+\end{document}

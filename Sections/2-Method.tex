@@ -1,0 +1,872 @@
+\documentclass[../main.tex]{subfiles}
+ 
+\begin{document}
+
+
+
+Most real-world physical problems can be expressed as mathematical equations. For example, distance $s$ is equal to velocity $v$ multiplied by time $t$ ($s = vt$), and force $F$ is equal to mass $m$ multiplied by acceleration $a$ ($F=ma$). Classical physics covers subjects such as mechanics, thermodynamics, acoustics, optics, and electrodynamics. Important equations in these areas include the elasticity equation, the heat transfer equation, the Navier–Stokes equation, the Wave equation, and Maxwell's equation. These equations effectively describe their respective subjects \cite{higham_princeton_2015}. Solving these equations is the decoding of this physical world. Therefore, the above equations are sometimes referred to as natural language. Below are some core equations that present macroscopic phenomena:
+
+\begin{enumerate}
+
+\item \textbf{Elasticity Equation(Stress and strain, material deformation)}
+\begin{equation}
+\mu \nabla^2 \vec{u} + (\lambda + \mu) \nabla (\nabla \cdot \vec{u}) + \vec{f} = \rho \frac{\partial^2 \vec{u}}{\partial t^2}
+\end{equation}
+
+\begin{itemize}
+  \item $\vec{u}$: Displacement vector field (m)
+  \item $\mu$: Shear modulus (Lamé's second parameter) (Pa)
+  \item $\lambda$: Lamé's first parameter (Pa)
+  \item $\vec{f}$: Body force per unit volume (N/m\textsuperscript{3})
+  \item $\rho$: Mass density of the material (kg/m\textsuperscript{3})
+  \item $t$: Time (s)
+  \item $\nabla \cdot \vec{u}$: Divergence of displacement (volumetric strain)
+  \item $\nabla^2 \vec{u}$: Vector Laplacian of displacement
+\end{itemize}
+
+
+\item \textbf{Heat Transfer Equation (Temperature distribution)}
+\begin{equation}
+\rho c_p \frac{\partial T}{\partial t} = \nabla \cdot (k \nabla T) + q
+\label{eq:heat_conduction}
+\end{equation}
+
+\begin{itemize}
+  \item $T$: Temperature (K)
+  \item $t$: Time (s)
+  \item $\rho$: Material density (kg/m\textsuperscript{3})
+  \item $c_p$: Specific heat at constant pressure (J/kg·K)
+  \item $k$: Thermal conductivity (W/m·K)
+  \item $q$: Volumetric internal heat generation (W/m\textsuperscript{3})
+  \item $\nabla$: Vector differential operator
+\end{itemize}
+
+\item \textbf{Navier–Stokes Equation (Fluid pressure and speed)}
+\begin{equation}
+\rho \left( \frac{\partial \vec{u}}{\partial t} + (\vec{u} \cdot \nabla)\vec{u} \right) = -\nabla p + \mu \nabla^2 \vec{u} + \vec{f}
+\end{equation}
+\begin{itemize}
+  \item $\rho$: Fluid density (kg/m\textsuperscript{3})
+  \item $\vec{u}$: Velocity field (m/s)
+  \item $t$: Time (s)
+  \item $p$: Pressure (Pa)
+  \item $\mu$: Dynamic viscosity (Pa·s)
+  \item $\vec{f}$: External body force per unit volume (e.g., gravity) (N/m\textsuperscript{3})
+\end{itemize}
+
+\item \textbf{Wave Equation (Acoustic pressure and speed)}
+\begin{equation}
+\frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u
+\end{equation}
+\begin{itemize}
+  \item $u$: Wave function (e.g., displacement or field amplitude)
+  \item $t$: Time (s)
+  \item $c$: Wave speed (m/s)
+\end{itemize}
+
+\item \textbf{Maxwell’s Equations (Electric and magnetic fields)}
+
+\begin{align}
+\nabla \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} %&\text{(Gauss’s Law)}
+\\
+\nabla \cdot \vec{B} &= 0 % &\text{(Gauss for Magnetism)}%
+\\
+\nabla \times \vec{E} &= -\frac{\partial \vec{B}}{\partial t} %&\text{(Faraday’s Law)}% 
+\\
+\nabla \times \vec{B} &= \mu_0 \vec{J} + \mu_0 \varepsilon_0 \frac{\partial \vec{E}}{\partial t} %&\text{(Ampère–Maxwell Law)}%
+\end{align}
+
+\begin{itemize}
+  \item $\vec{E}$: Electric field (V/m)
+  \item $\vec{B}$: Magnetic field (T)
+  \item $\rho$: Electric charge density (C/m\textsuperscript{3})
+  \item $\vec{J}$: Current density (A/m\textsuperscript{2})
+  \item $\varepsilon_0$: Vacuum permittivity (F/m)
+  \item $\mu_0$: Vacuum permeability (H/m)
+  \item $t$: Time (s)
+\end{itemize}
+
+\end{enumerate}
+
+
+Almost all of the equations mentioned above are partial differential equations (PDEs), which means that these equations involve partial derivatives for two or more independent variables. PDEs are the core of many engineering problems. To solve these PDEs, one effective method is the finite element method. In addition to FEM, other common methods include the Fourier transform, finite difference, and finite volume methods. 
+
+Refer back to our research on railway brake systems; the research includes analytical modelling, numerical modelling, and data-driven modelling. 
+
+\section{Analytical model}
+
+An analytical model means that the solution is exact and explicit. For example, the running distance $s$ can be calculated as the average speed $v$ multiplied by the running time $t$, expressed as $s = v \cdot t$. While an analytical model can offer valuable insights and clarity, it is often oversimplified and represented by direct mathematical expressions. In this thesis, the first research question examines the reasons for the long braking distance of freight trains that use composite brake blocks with the help of an analytical model.
+
+Before delving into the specifics of the analytical model, it is important to explain the motivation behind its development. Published documents indicate that poor braking performance of composite brake blocks in winter is due to their lower metal content compared to cast iron brake blocks \cite{schroeder_task_2020}. However, some experimental tests have produced differing results, which challenge this explanation.
+
+Research \cite{olofsson_influence_2016} presents a laboratory-scale test to evaluate the braking capacity of tread brake materials in winter and snow conditions. The results show that standard composite materials lead to a significantly smoother surface on the counter wheel and exhibit a substantially lower friction coefficient under snowy conditions. LKAB, a Swedish mining company, reports that using composite brake blocks in winter is feasible when employing continuous automatic braking to keep blocks warm \cite{schroeder_task_2020}. However, continuous automatic braking consumes a considerable amount of power. If the poor braking performance of composite brake blocks in winter is an inherent characteristic, then LKAB`s strategy may be ineffective. Similarly, Green Cargo, a Swedish railway operator that also applies continuous braking, has reported a reduction in braking distance \cite{european_union_agency_for_railways_safety_2017}. 
+
+The VR group concludes that the long braking distances are due to insufficient heat dissipation from the brake blocks, which seems unable to melt the ice and snow between the blocks and the wheels \cite{heikkila_composite_2018}. However, this explanation relies on a critical assumption: the friction heat is not generated by the friction between brake blocks and wheels. If friction heat were produced at that interface, braking would be effective. This raises the question: where does the friction heat come from? Friction heat is the only source of heat that the blocks can obtain. Therefore, this explanation needs further investigation.
+
+There may be several reasons for long braking distances, as suggested by the above-referred explanations. One potential reason is that the braking rigging could become stuck due to ice and snow. However, it has proved not to be the case. The bogie easily accumulates ice during winter, which creates a significant challenge for winter operations. According to tests conducted in Finland in 2019 \cite{heikkila_composite_2018}, if the brake rig remains stationary for a train in motion, there isn't much accumulation of snow and ice. In contrast, snow and ice build up quickly when conditioning brakes are applied. Since the brake rigging does not move frequently during daily operation, there is less opportunity for snow and ice to accumulate. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Figures/method/iced_block.png}
+    \captionsetup{justification=centerlast} 
+    \caption{Brake blocks covered with ice. Photo from Hector Rail \cite{noauthor_hector_2018}}
+    \label{fig:iced blocks}
+\end{figure}
+
+The issue may arise from the ice that forms between the brake blocks and the wheels. As shown in Figure \ref{fig:iced blocks}, there can be a layer of ice present in this area. Ice reduces the coefficient of friction between the brake blocks and the wheels. However, this coefficient of friction can recover if the ice is removed. The important question is: how is the ice removed? Does the braking force crack the ice, or does it tend to adhere to the surface of the brake blocks after braking? To address these questions, an analytical thermal model to study the effect of ice on the brake block surfaces and its impact on the braking distance of rail vehicles has been developed.
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.6\textwidth}
+        \includegraphics[width=\textwidth]{Figures/method/strength/compressive_ice.pdf} 
+        \captionsetup{justification=centerlast} 
+        \caption{Relationship between ice compressive strength $\sigma_{comp}$ and ice temperature $T_i$. The analytical relationship is $\sigma_{comp} =-0.4524 * T_i + 0.279$  \cite{emelyanenko_water_2020}}
+        \label{fig:compres_stre}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.6\textwidth}
+        \includegraphics[width=\textwidth]{Figures/method/strength/shear_ice.pdf} 
+        \captionsetup{justification=centerlast} 
+        \caption{Relationship between ice shear strength $\sigma_{shear}$ and ice temperature $T_i$. The analytical model is $\sigma_{shear} = -0.076 * Ti + 0.179$ \cite{ji_experimental_2013}}
+        \label{fig:shear_str}
+    \end{subfigure}
+    \captionsetup{justification=centerlast}
+    \caption{ The compressive strength of ice reaches its maximum limit at a temperature of -1.5 $^\circ\mathrm{C}$ when the brake pressure is 0.8 Mpa.}
+    \label{fig:ice_stre}
+\end{figure}
+
+The first step is to investigate the compression strength \cite{emelyanenko_water_2020}, shear strength \cite{ji_experimental_2013}, and adhesion strength \cite{luo_experimental_2020} of ice at various temperatures. All of these strengths increase as the temperature decreases. Ice will break and be removed when it is subjected to pressure that exceeds one of these strength thresholds. Shear and adhesive strengths are compared with brake pressure multiplied by the coefficient of friction. Figure \ref{fig:ice_stre} illustrates the different strengths of ice. The brake pressure applied to the back of the brake pad is around 0.8 MPa. Based on the above data, all types of ice strengths are greater than the brake pressure at a temperature of -15 $^\circ\mathrm{C}$. However, as the temperature of the ice increases, all ice strengths decrease. When the ice temperature reaches around -1.5 $^\circ\mathrm{C}$, the brake pressure exceeds the compressive strength of the ice, indicating that the ice will begin to be removed at this temperature. But will the ice temperature rise?
+
+% \begin{figure}[htbp]  
+%   \centering          
+%   \includegraphics[width=1\textwidth, trim = {20 40 50 90}, clip]{Figures/method/strength.pdf}  
+%   \captionsetup{justification=centerlast} 
+%   \caption{Ice compressive, shear and adhesion strengths, compared with brake pressure. The temperature is -15 $^{\circ}\text{C}$. Based on these data, the ice compressive strength is the lowest when the temperature increases.}
+%   \label{fig:ice_strength}   
+% \end{figure}
+
+When braking, friction between the ice and the wheel can generate heat, raising the ice's temperature. The heat flux generated by friction between the brake block and the wheel is
+%
+\begin{equation}
+q = \frac{P}{A} =  \frac {F_f v}{A} =\frac {\mu F_p v}{A},
+\end{equation}
+%
+where $q$ is the heat flux, in watts per square meter (W/m\textsuperscript{2}), $P$ is the power dissipated due to friction, in watts (W), $A$ is the contact area between the brake and wheel, in square meters (m\textsuperscript{2}), $F_f$ is the friction force, in newtons (N), $v$ is the vehicle velocity, in meters per second (m/s), $\mu$ is the coefficient of friction (dimensionless), $F_p$ is the normal force applied by the brake block on the wheel, in newtons (N).  Another critical equation is the total amount of heat needed to remove the ice
+%
+\begin{align}
+Q_{\text{remove}} & = m_{\text{ice}} \cdot C_p \cdot \Delta T
+= \int_{0}^{t} \dot{Q}_{\text{ice}} \, dt \nonumber \\ 
+&= \frac{R_w}{R_w + R_{\text{ice}}} \cdot \int_{0}^{t} q \, dt 
+= \frac{R_w}{R_w + R_{\text{ice}}} \cdot \int_{0}^{t} \mu F_p v \, dt  \nonumber \\ 
+&= \frac{R_w}{R_w + R_{\text{ice}}} \cdot \sum_{0}^{t} \mu F_p v,
+\end{align}
+%
+where $m_{ice}$ is the mass of ice in kg; $C_p$ is the specific heat capacity of ice in J/(kg$\cdot^\circ$C); $t$ is the time from the start of braking until the ice is removed in seconds; $\Delta T$ is the temperature difference in $^\circ$C; $\dot{Q}_{\text{ice}}$ is the total heat flow from friction to the ice; $R_w$ is the thermal resistance of the wheel; $R_{\text{ice}}$ is the thermal resistance of ice.
+
+This frictional heat increases the temperature of the ice until it reaches its strength limit. The coefficient of friction between brake blocks and the wheel varies significantly depending on the presence of ice. When ice is present, the coefficient of friction is approximately 0.03, whereas without ice, it rises to around 0.2. This substantial difference affects the available braking force and the braking distance.
+
+%  \begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=1\textwidth, trim={8 35 15 80}, clip]{Figures/method/distance.pdf}
+%   \captionsetup{justification=centerlast} 
+%   \caption{Analytical model of braking distance with various coefficients of friction. The coefficient of friction is 0.03 with ice. When ice has been removed, the coefficient of friction is 0.2. The details of this algorithm are shown in Paper A.}
+%   \label{fig:distance}
+% \end{figure}
+
+The next step is to calculate the braking distance. The braking distance calculation is based on the UIC 544-1 code \cite{international_union_of_railways_brakes-braking_2014}. The main change is the coefficient of friction because of ice. This method discretizes the velocity into many steps, calculates the acceleration and speed at each time step, and then integrates all to obtain the final braking distance. For more details, please refer to Paper A. This analytical model enables the simulation of various scenarios. The input parameters to consider include ice thickness, initial speed, ambient temperature, and brake pressure. As for the simulation scenarios, the details are shown in Table \ref{tab:case study}.
+ \begin{table}[h!]
+ \centering
+ \captionsetup{justification=centerlast} 
+ \caption{Case study detail for brake blocks with ice covered}
+ \begin{tabular}{@{}lcccc@{}}
+ \toprule
+ \makecell{\text{Cases}} &
+ \makecell{\text{Ice}\\\text{thickness}\\\text{(mm)}} &\makecell{\text{Initial}\\\text{speed}\\\text{(km/h)}} &
+ \makecell{\text{Temperature}\\\text{(℃)}} &
+\makecell{\text{Brake}\\\text{pressure}\\\text{(MPa)}} \\
+ \midrule
+ 1:ice thickness  & 0, 2, 4, 6    & 50         & -15        & 0.8 \\
+ 2:initial speed      & 3   & 25, 50, 75, 100  & -15        & 0.8 \\
+ 3:temperature        & 3        & 50   & 0, -10, -20, -30  & 0.8 \\
+ 4:brake pressure     & 3        & 50          & -15   & 0.14, 0.8, 1.25 \\
+ \bottomrule
+ \end{tabular}
+ \label{tab:case study}
+ \end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Numerical model } \label{sec:numerical_model}
+Numerical modelling uses iteration to approximate solutions, which distinguishes it from analytical solutions. Most real-world problems are difficult to solve analytically, and exact solutions are typically only available under extremely idealized conditions. Below is an example that presents the differences between analytical and numerical methods. For
+\begin{equation}
+    x + 1 = y,
+\end{equation}
+the relationship between $x$ and $y$ is clear and explicit. If $x$ equals 1, then $y$ will be 2. For 
+\begin{equation}
+    f(x) = x^2 -5 = 0,
+    \label{equ:analytical}
+\end{equation}
+an analytical solution can be obtained directly, which is $ \pm \sqrt{5}$. However, these symbolic solutions are often not useful for real engineering problems. Instead, iteration can solve the equation. Start with an initial guess, $x_0$, and then improve this guess by using the tangent line at $x_0$. The equation of the tangent line at $x = x_0$ is
+\begin{equation}
+   y = f(x_0) + f'(x_0)(x - x_0),
+\end{equation}
+%
+then set $y = 0$ to find where the tangent hits the x-axis
+%
+\begin{equation}
+   0 = f(x_0) + f'(x_0)(x - x_0).
+\end{equation}
+%
+Then we can get x as
+%
+\begin{equation}
+   x = x_0 - \frac{f(x_0)}{f'(x_0)}.
+   \label{equ:Newton_raphson1}
+\end{equation}
+%
+For the example in Equation \ref{equ:analytical}, Equation \ref{equ:Newton_raphson1} can be written as 
+%
+\begin{equation}
+   x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} = x_n - \frac{x^2_n -5}{2x_n}.
+   \label{equ:Newton_raphson2}
+\end{equation}
+%
+Equation \ref{equ:Newton_raphson2} is also called the Newton-Raphson method, which is effective for nonlinear problems. Based on this expression, start with $x_0 = 2.5,$
+\begin{align}
+    x_1 = 2.5 - \frac{2.5^2 -5}{2 * 2.5} = -2.75, \\
+    x_2 = -2.75 - \frac{(-2.75)^2 -5}{2 * -2.75} = -2.28, \\
+    x_3 = -2.28 - \frac{(-2.28)^2 -5}{2 * -2.28} = -2.236.
+\end{align}
+The solution should be around $\pm2.23607$. After three iterations, the results will be close to the exact solution. The iteration method is a powerful technique for solving differential equations, especially for many partial differential equations (PDEs) that do not have closed-form solutions.
+
+Before using a solver like the Newton-Raphson method in our brake application, the first step is to formulate the numerical problem, which means applying the finite element method(FEM). FEM is a numerical method used for solving PDEs and is capable of handling complex geometries. It has a solid theoretical foundation and is widely used in industry. FEM steps typically are 
+\begin{enumerate}
+    \item Identifying the computational domain and divide it into small elements  
+    \item Formulate the PDE as an algebraic equation
+    \item Apply the boundary conditions, constraints, and loads
+    \item Assemble the global matrix and solve it in a computer program
+\end{enumerate}
+%
+Below is a 1D equation to present the FEM. Given a function $f(x)$,
+find $u(x)$ in differential equation
+\begin{equation}
+    -u''(x) = f(x),  \qquad        x\in I =(0,1).
+\end{equation}
+with the boundary condition
+\begin{equation}
+    u(0) = u(1) = 0.
+\end{equation}
+The first step is to formulate a variational form. The idea of Variational problem formulation is multiplying a differentiable function $v(x)$ with $v(0)=v(1)=0$, then integrating by parts
+\begin{equation}
+    \int f \cdot v dx= \int -u''\cdot v dx 
+    =\int u' \cdot v' - u'(1)v(1) + u'(0)v(0) = \int u' \cdot v'
+    \label{eq:possion_variation}
+\end{equation}
+Here is a strong implication of the boundary condition $v(0)=v(1)=0$. Except for this method, Nitsche's method \cite{nitsche_uber_1971}is also popular because it avoids modifying the global matrix later. Then replace the variations $u, v$ with piecewise linear functions $u_h, v_h$. As a result, equation \ref{eq:possion_variation} becomes
+%
+\begin{equation}
+     \int u_h' \cdot v_h' = \int f \cdot v_h dx. 
+    \label{eq:possion_variation1}
+\end{equation}
+%
+The next step is to discretize the approximation space. $V_h$ is determined by $ \{v_h(x_i)\}^N_{i=0}$ for points $x_i = ih$. $V_h$ is the approximation space, it is discretized by $N$ equidistant points ($0\leq i \leq N$), $h$ is the mesh size, equal to $1/N$, also equal to $h = x_{i+1} - x_i$. Then let $\{ \phi_j\}^N_ {j=0} \subset V_{h,0}$ be functions and
+\begin{equation}
+\phi_j (x_i) = 
+\begin{cases}
+      1 &  i= j \\
+      0 &  i\neq j.
+\end{cases}
+\label{equ:hat}
+\end{equation}
+The function \ref{equ:hat} is also called the hat function, as shown in Figure \ref{fig:hat_function}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth, trim={0 20 80 50}, clip]{Figures/method/hat.pdf}
+  \captionsetup{justification=centerlast} 
+  \caption{Hat function, or shape function. This piecewise linear function is only equal to 1 when i=j, otherwise it is 0. For 2D or 3D elements, it has more complicated expressions \cite{larson_finite_2013}.}
+  \label{fig:hat_function}
+\end{figure}
+%
+Then the finite element approximation $u_h \in V_h$ is the solution to
+\begin{equation}
+    \int u_h' \cdot v_h' = \int f \cdot v_h dx \quad \text{for all 
+ } v_h \in V_h.
+\end{equation}
+Since  $ \{\phi_i \}_{1 \leq i \leq N}$ is the basis of $V_h$, 
+\begin{equation}
+     \int u_h' \cdot \phi_i' = \int f \cdot \phi_i dx \quad \text{for all  } 1 \leq i \leq N-1.
+\end{equation}
+Write $u_h = \sum_{j=1}^{N-1} \xi_j \phi_j $, then  $\xi_j  = u_h(x_j)$ is the unknown parameter and the solution for our equation. The total equation then can be written as
+\begin{equation}
+    \int f \cdot \phi_i = \int u_h' \cdot \phi_i' 
+     = \int(\sum_{j=1}^{N-1} \xi_j \phi_j') \cdot  \phi_i'
+     = \sum_{j=1}^{N-1} \xi_j \int \phi_j' \cdot \phi_i'.
+\end{equation}
+Based on the above equation, we can assemble equations as a system. $A = \int \phi_j' \cdot \phi_i'$, $ \xi = \xi_j$, $b = \int f \cdot \phi_i $. Then the total matrix is $A \xi =b$. $A$ is often called the stiffness matrix, and $b$ is called the load vector in mechanics.
+
+Our application focuses on the thermal analysis of railway disc brakes. The primary objective is to solve heat transfer and elasticity equations. These equations provide crucial information about the temperature distribution and deformation of brake discs and pads. The deformation of the contact pairs affects the contact areas. Below, these two equations are derived.
+
+\subsection{Thermodynamics} \label{subsec:heat transfer}
+
+Thermodynamics is a branch of physics that studies heat, work, and how they transfer. One core equation is the heat transfer equation. Now, ignore the global characteristic and look at an infinitely small element to derive this transfer equation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth, trim={200 130 380 120}, clip]{Figures/method/heat_transfer.pdf}
+    \captionsetup{justification=centerlast} 
+    \caption{Discrete a small element for heat transfer analysis}
+    \label{fig:element_heat}
+\end{figure}
+The heat transfer equation is based on the energy conservation: the sum of net heat flow to an element \(\Delta\Phi_d\) with heat generated in this element \(\Delta\Phi_V\) is equal to the increment of internal energy \(\Delta U\), $\Delta\Phi_d + \Delta\Phi_V = \Delta U$. Another pillar of the heat equation is Fourier's law: the rate of flow of heat flux through a surface is proportional to the negative temperature gradient, $q = -k \nabla T$, where $k$ is the thermal conductivity, $T$ is the temperature. Then, as shown in Figure \ref{fig:element_heat}, at the \(x\) direction, the heat flux that moves to the surface \(dydz\) is
+%
+\begin{equation}
+ \Phi_x = -k \frac{\partial T}{\partial x}dy dz.
+\end{equation}
+%
+In the \(x+dx\)  point, the heat flux moves to the surface \(dydz\) is
+%
+\begin{equation}
+ \Phi_{x+dx} = \Phi_x+ \frac{\partial\Phi_x}{\partial x}dx 
+ = \Phi_x+ \frac{\partial}{\partial x}(-k \frac{\partial T}{\partial x}dydz)dx.
+\end{equation}
+%
+Then the net heat flow in x direction is 
+%
+\begin{equation}
+ \triangle\Phi_x = \Phi_x - \Phi_{x+dx} =
+  k \frac{\partial^2 T}{\partial x^2}dxdydz.
+\end{equation}
+%
+The same applies for the net heat flow to the \(y\) and \(z\) directions: $\triangle\Phi_y =   k \frac{\partial^2 T}{\partial y^2}dxdydz$, $\triangle\Phi_z =   k \frac{\partial^2 T}{\partial z^2}dxdydz$. So, the total net heat flux through the three directions is
+\begin{equation}
+ \triangle\Phi_d =  \triangle\Phi_x+\triangle\Phi_y+\triangle\Phi_z
+ = k (  \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2}  + \frac{\partial^2 T}{\partial z^2} )dxdydz.
+\end{equation}
+%
+The heat generated in the element is $ \triangle\Phi_V =   \dot{\Phi} dV = \dot{\Phi} dx dy dz$. The increment of internal energy is
+\begin{equation}
+ \triangle U =   m c_p \frac{\partial T}{\partial t} = \rho c_p \frac{\partial T}{\partial t} dx dy dz. 
+\end{equation}
+%
+Take the above equations together, based on $\Delta\Phi_d + \Delta\Phi_V = \Delta U$, then get 
+%
+\begin{equation}
+k \left( \frac{\partial^2 T}{\partial x^2} 
++ \frac{\partial^2 T}{\partial y^2} 
++ \frac{\partial^2 T}{\partial z^2} \right) dx\,dy\,dz + \dot{\Phi} \, dx\,dy\,dz  = \rho c_p \frac{\partial T}{\partial t} \, dx\,dy\,dz.
+\end{equation}
+Replacing $\nabla ^2 = \left( \frac{\partial }{\partial x^2} 
++ \frac{\partial}{\partial y^2} 
++ \frac{\partial}{\partial z^2} \right)$, and delete $dx\,dy\,dz$ for all items, then the heat transfer equation is simplified as 
+\begin{equation}
+     \rho c_p \frac{\partial T}{\partial t} - k \nabla ^2 T = \dot{\Phi}.   
+     \label{heat transfer1}
+\end{equation}
+%
+The 3D heat transfer equation is derived from equation \ref{heat transfer1}. In reference \cite{abali_computational_2017}, different methods to derive the heat transfer equation are presented, based on the principles of mass and momentum conservation. However, the final heat transfer equation remains the same. 
+
+\vspace{\baselineskip}
+\noindent \textbf{Variation formulation of heat transfer equation}
+\vspace{\baselineskip}
+
+Solving time-dependent PDEs can be accomplished using a finite difference method. Introducing \(n\) as an integer that counts the time steps. \(T^n\) means \(T\) at time step \(n\). Then the heat transfer equation is $ ( \rho c \frac{\partial T}{\partial t} )^{n} =  k \nabla ^2 T^{n}  + f ^{n} $. The time derivative on the left-hand side \( \partial t\) can be approximated using a difference quotient. There are mainly two methods for this: the Euler forward method and the Euler backward method. The Euler forward method is 
+\begin{align}
+       (\frac{\partial T}{\partial t })^{n}  =   \frac{  T^{n+1} - T^{n} } {\Delta t}.
+     \label{euler forward1}
+\end{align}
+Replacing equation \ref{euler forward1} into the heat transfer equation yields
+\begin{align}
+       \rho c  \frac{  T^{n+1} - T^{n} } {\Delta t} = k \nabla ^2 T^{n}  + f ^{n}.   
+     \label{euler forward2}
+\end{align}
+Extract $T^{n+1}$, then $ T^{n+1}    = \frac{\Delta t k}{\rho c}  \nabla ^2 T^{n}  +\frac{\Delta t}{\rho c}  f ^{n}  +  T^{n}$, which is also called explicit Euler. This method to calculate \(T^{n+1}\) needs all the information of \(T^n\). Then, using FEM, first multiply by the test function of \(v \in \dot V \) as
+\begin{align}
+       \int_{\Omega} T^{n+1} v   = 
+         \int_{\Omega} \frac{\Delta t k}{\rho c} \nabla ^2 T^{n} v   
+       + \int_{\Omega} \frac{\Delta t  }{\rho c}  f ^{n} v 
+       + \int_{\Omega} T^{n} v.   
+             \label{euler forward3}
+\end{align}
+The first item on the right-hand side is
+\begin{align}
+       \frac{\Delta t k}{\rho c}    \int_{\Omega}   \nabla ^2 T^{n} v   
+       =   \frac{\Delta t k }{\rho c}  
+       (  \int_{ \Omega}  \nabla\cdot (\nabla T^{n} v ) 
+       -  \int_{\Omega}  \nabla T^{n} \cdot \nabla v  ).
+         \label{euler forward4}
+\end{align}
+For equation \ref{euler forward4}, based on the divergence theorem, we get
+\begin{align}
+     \frac{\Delta t k}{\rho c}    \int_{\Omega}   \nabla ^2 T^{n} v   
+       =   \frac{\Delta t k }{\rho c}  
+       (  \int_{\partial \Omega} (\nabla T^{n} v )\cdot \vec{n}   ds
+       -  \int_{\Omega}  \nabla T^{n} \cdot \nabla v  ).
+       \label{euler forward5}
+\end{align}
+The heat mechanism includes heat conduction, convection, and radiation, so
+\begin{align}
+     - \int_{\partial \Omega} (k\nabla T v) \cdot \vec n \ ds  = &\nonumber
+     \int_{\partial \Omega} qv ds 
+     + \int_{\partial \Omega} h(T-T_a)v ds \\
+     &+ \int_{\partial \Omega} \epsilon\sigma(T^4-T_a^4)v ds, 
+     \label{euler forward6}
+\end{align}
+where \(q\) is the heat source, \(h\) is the convection heat transfer coefficient, \(T_a\) is the ambient temperature, $\epsilon$ is the Stefan-Boltzmann constant, which is equal to $5.6703 \times10^{-8}  W\cdot m^2\cdot k^{-4}$, $\sigma$ is the emissivity factor. Replacing equation \ref{euler forward6} into equation \ref{euler forward5}, we get
+\begin{align}
+\frac{\Delta t k}{\rho c}    \int_{\Omega}   \nabla ^2 T^{n} v  =& \nonumber
+-\frac{\Delta t  }{\rho c} 
+       ( 
+        \int_{\partial \Omega} qv ds 
+      + \int_{\partial \Omega} h(T-T_a)v ds \\
+     & + \int_{\partial \Omega} \epsilon\sigma(T^4-T_a^4)v ds 
+     )   - \frac{\Delta t k }{\rho c}   \int_{\Omega}  \nabla T^{n} \cdot \nabla v. 
+\label{euler forward7}
+\end{align}
+Replacing equation \ref{euler forward7} into equation \ref{euler forward3}, we get
+\begin{align}
+\int_{\Omega} T^{n+1} v =& \nonumber
+      -\frac{\Delta t  }{\rho c} 
+       ( \int_{\partial \Omega} qv ds 
+      + \int_{\partial \Omega} h(T^{n}-T_a)v ds \\&
+      + \int_{\partial \Omega} \epsilon\sigma(T^{n4}-T_a^4)v ds ) \nonumber 
+      - \frac{\Delta t k }{\rho c}   \int_{\Omega}  \nabla T^{n} \cdot \nabla v \\  
+      &+ \frac{\Delta t  }{\rho c}    \int_{\Omega}   f ^{n} v 
+      + \int_{\Omega} T^{n} v .  
+\end{align}
+Writing in the bilinear and linear form 
+\begin{align}
+        a(T,v) =     \int_{\Omega} \frac{\rho c}{\Delta t }  Tv dx,      
+\end{align}
+\begin{align}
+L(v)  = & \int_{\Omega}   f ^{n}v dx  \nonumber
+  +  \int_{\Omega} \frac{\rho c} {\Delta t } T^{n}  v dx  
+-  \int_{\partial \Omega} qv ds  +  \int_{\partial \Omega} h (T_a - T^{n}) v ds \\
+ &+  \int_{\partial \Omega} \epsilon\sigma  (T_a^4 - T^{n4})  v ds 
+  -  \int_{\Omega} k  \nabla T \cdot \nabla v  dx.    
+\end{align}
+Another method is Euler backward, or implicit method
+\begin{align}
+      (\frac{\partial T}{\partial t })^{n+1}  =    \frac{  T^{n+1} - T^{n} } {\Delta t}.
+     \label{euler backward}
+\end{align}
+With the same procedure as above for the explicit method, we get
+\begin{align}
+\int_{\Omega} T^{n+1}v   \nonumber
+&-  \int_{\partial \Omega} \frac{\Delta t k }{\rho c}        (\nabla T^{n+1} v) \cdot n \ ds 
++  \int_{\Omega}\frac{\Delta t k }{\rho c}       \nabla T^{n+1} \cdot \nabla v  \\
+& =  \int_{\Omega} \frac{\Delta t}{\rho c}  f ^{n+1}v  +  \int_{\Omega}  T^{n}  v,
+     \label{euler backward3}
+\end{align}
+
+\begin{align}
+\int_{\Omega} T^{n+1}v  \nonumber
+&+  \int_{\partial \Omega} \frac{\Delta t  }{\rho c}  qv \, ds +  \int_{\partial \Omega} \frac{\Delta t  }{\rho c}  h(T^{n+1}-T_a)v \, ds \\  \nonumber
+&+  \int_{\partial \Omega} \frac{\Delta t  }{\rho c}  \epsilon\sigma((T^{n+1})^4-T_a^4)v \, ds + \int_{\Omega}\frac{\Delta t k }{\rho c}  \nabla T^{n+1} \cdot \nabla v \\
+&=  \int_{\Omega} \frac{\Delta t}{\rho c}  f^{n+1}v 
++  \int_{\Omega}  T^{n}  v.
+\label{euler backward3}
+\end{align}
+%
+Changing the position, we get $a(T,v) = L_{n+1} (v)$, where
+\begin{align} 
+        a(T,v) =     \int_{\Omega} \frac{\rho c}{\Delta t }  Tv dx 
+                  +  \int_{\Omega} k      \nabla T \cdot \nabla v  dx
+                  +  \int_{\partial \Omega} hTv ds 
+                  +  \int_{\partial \Omega} \epsilon\sigma  T^4  v ds, 
+\end{align}
+
+\begin{align}  
+        L (v) = & \int_{\Omega}   f ^{n+1}v dx   \nonumber
+                      +  \int_{\Omega} \frac{\rho c} {\Delta t } T^{n}  v dx  
+                      -  \int_{\partial \Omega} qv ds \\
+                      &+  \int_{\partial \Omega} hT_av ds 
+                      +  \int_{\partial \Omega} \epsilon\sigma  T_a^4  v ds. 
+\end{align}
+
+With the equations derived in this section, the heat transfer on brake pads and brake discs can be calculated, and then the temperature of the brake discs can be obtained. The next section goes deep into the heat input flux in the heat equation, which directly affects the overall heat transfer.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection {Mechanics}
+
+Friction heat is affected by the contact area, so the exact contact area is important. However, the contact area is difficult to get because of the deformation of elastic bodies \cite{dufrenoy_prediction_1995}\cite{dufrenoy_multiscale_2016}\cite{dufrenoy_two-three-dimensional_2004}. The elastic equation is used to address the deformation in computational continuum and structural mechanics. Therefore, solving the elastic equation is essential. The derivation of the elastic equation is based on the principle of force conservation for a small element, which is analogous to the conservation of heat flux in the heat transfer equation.
+%
+\begin{figure}[H]
+    \centering\includegraphics[width=0.35\linewidth, trim={300 190 440 150}, clip]{Figures/method/elastic_equation.pdf}
+    \captionsetup{justification=centerlast} 
+    \caption{Small element with Cauchy stresses}
+    \label{fig: element_mec}
+\end{figure}
+%
+First, discretize the computational domain into small elements, such as Figure \ref{fig: element_mec}. For this element, the body force is equivalent to the internal force, as force conservation is maintained during an infinitely small time step, and within the small element is
+
+\begin{equation}
+       \int_{S} t \ dS = \int_{V} f \ dV.
+       \label{equ:elasetic1}
+\end{equation}
+\(t\) is surface traction at any point on \(S\), body force \(f\) per unit of current volume in body \(V\). The surface force $t$ can be presented as stresses in all directions. Cauchy stress matrix \( \sigma\) is also called the true stress tensor, or stress tensor, and defines the state of stress in the deformed state as
+
+\begin{equation}
+\sigma = \sigma_{ij}=
+\begin{bmatrix}
+\sigma_{11} & \sigma_{12} & \sigma_{13} \\
+\sigma_{21} & \sigma_{22} & \sigma_{23} \\
+\sigma_{31} & \sigma_{32} & \sigma_{33} \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+\sigma_{x} & \tau_{xy} & \tau_{xx} \\
+\tau_{yx} & \sigma_{y} & \tau_{yz} \\
+\tau_{zx} & \tau_{zy} & \sigma_{z} \\
+\end{bmatrix}.
+\end{equation}
+%
+The true  Cauchy stress matrix \(\sigma\) at a point of \(S\) is defined by $ t = n \cdot \sigma $, where \(n\) is the unit outward normal to \(S\) at the point. So equation \ref{equ:elasetic1} can be presented as
+\begin{equation}
+       \int_{S} n \cdot \sigma \ dS = \int_{V} f \ dV.
+\end{equation}
+%
+Gauss's theorem allows us to rewrite a surface integral as a volume integral:
+$\int_{S} n \cdot () \ dS = \int_{V} (\frac{\partial}{\partial x}) \cdot () \ dV$, where () is any continuous function, scalar, vector, or tensor. Applying Gauss' theorem: $
+       \int_{S} n \cdot \sigma \ dS = \int_{V} (\frac{\partial}{\partial x}) \cdot\sigma \ dV $. So the three-dimensional elastic equation is
+\begin{equation}
+        \nabla \cdot\sigma(u) + f = 0,
+        \label{equ:elastic2}
+\end{equation}
+where $u$ is the deformation or displacement, the relationship between stress $\sigma$, strain $\epsilon$, and displacement $u$ is called the constitutive relation. In classical linear elasticity (without thermal effects), the stress-strain relation for an isotropic material is given by Hooke's Law:${\sigma} = \mathbb{C}: \varepsilon$, where $\sigma$ is the stress tensor, $\mathbb{C}$ is the fourth-order elastic stiffness tensor, $\varepsilon$ is the strain tensor.
+
+
+For isotropic materials, the elastic stiffness tensor $\mathbb{C}$ is determined by two material constants, the \textit{Lamé parameters} $\lambda$ and $\mu$. Using these, the stress-strain relation becomes
+
+\begin{equation}
+    \sigma = \lambda \, \text{tr}(\boldsymbol{\varepsilon}) \text{I} + 2\mu \boldsymbol{\varepsilon},
+\end{equation}
+%
+where $\text{tr}(\boldsymbol{\varepsilon}) = \varepsilon_{kk}$ is the trace of the strain tensor (i.e., the volumetric strain), $\text{I}$ is the identity tensor. This describes the purely elastic part of the stress-strain relationship. However, in our case, the thermal expansion is important, so the constitutive equation would change. 
+
+In thermoelasticity, thermal strains arise due to temperature changes, and these strains contribute to the total strain in the material. The strain caused by thermal expansion is typically isotropic and is proportional to the temperature difference. The thermal strain is expressed as $\boldsymbol{\varepsilon}^{\text{th}} = \alpha (T - T_0)\text{I}$, where $\alpha$ is the thermal expansion coefficient, $(T - T_0)$ is the temperature difference, $T_0$ is the reference temperature, and $T$ is the current element temperature. 
+
+Thus, the total strain is a combination of mechanical strain $\boldsymbol{\varepsilon}$ and thermal strain: $
+    \varepsilon^{\text{total}} = \varepsilon^{\text{me}} + \varepsilon^{\text{th}} = \varepsilon^ {\text{me}} + \alpha (T - T_0) \text{I}
+$. The total strain is what is observed from the measurement. The thermal strain is purely caused by temperature change. Loads and constraints cause the mechanical strain. The constitutive relation applies to mechanical strain, as thermal strain is not caused by deformation but rather by temperature \cite{bleyer_numerical_2024}. Then, the constitutive relation is
+\begin{equation}
+   {\sigma} = \mathbb{C} : (\boldsymbol{\varepsilon}^{\text{mel}}) = \mathbb{C} : \left( \boldsymbol{\varepsilon}^{\text{total}} - \alpha (T - T_0)\text{I} \right). 
+\end{equation}
+%
+For isotropic materials, this becomes $ \sigma = \lambda \text{tr}(\boldsymbol{\varepsilon}^{\text{me}}) \text{I} + 2\mu \boldsymbol{\varepsilon}^{\text{me}} $, Substituting $\boldsymbol{\varepsilon}^{\text{me}} = \boldsymbol{\varepsilon} - \alpha (T - T_0)\text{I}$, then
+
+\begin{equation}
+    \sigma = \lambda \left[ \text{tr}(\boldsymbol{\varepsilon}) - 3 \alpha (T - T_0) \right] \text{I} + 2\mu \left[ \boldsymbol{\varepsilon} - \alpha (T - T_0)\text{I} \right].
+\end{equation}
+%
+Then the final form of the linearized thermoelastic constitutive equation is
+
+\begin{equation}
+    \sigma = \lambda \, \text{tr}(\boldsymbol{\varepsilon})\text{I} + 2 \mu \boldsymbol{\varepsilon} - \alpha(3\lambda + 2\mu)(T - T_0)\text{I}.
+    \label{equ:thermoelastic}
+\end{equation}
+The variation form of the elastic equation is the same derivative process as the heat transfer equation, so we will skip the derivation. The variational form of the linear elasticity equation \cite{bleyer_numerical_2024} is: find $ u \in V$ such that
+\begin{align}
+\int_\Omega \sigma (u):\nabla v d x = 
+\int_\Omega f\cdot v d x + \int_{\partial\Omega} T\cdot v d s \quad \forall v \in V ,
+\end{align}
+%
+where $\sigma$ is \ref{equ:thermoelastic}, $\epsilon(u) = \frac{1}{2} (\nabla u + (\nabla u)^T)$. For now, we get heat transfer \ref{heat transfer1} and elastic equations \ref{equ:elastic2}, and how these two equations are coupled through the constitutive relation \ref{equ:thermoelastic}. The primary connection is thermal stress, which is caused by temperature difference, and this contributes to element deformation. 
+
+\subsubsection{Contact and wear}
+Contact mechanics is a complex topic due to its inherent nonlinearity. The main aim of studying contact is similar to that of the elastic equation: to determine the displacement. However, the key difference lies in the need to consider the contact force when addressing contact problems. Figure \ref{fig:contact_bodies} illustrates two contact shapes. For curved surfaces, Hertz's theory can be applied directly \cite{hertz_miscellaneous_1896}. This theory is widely used in various applications such as wheels, gears, and bearings. In contrast, for irregular shapes, penalty or Lagrange methods must be employed \cite{jiang_combined_1988}. These two methods are well-known for their effectiveness in solving convex optimization problems. Below is a detailed introduction to solving the contact problem.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth, trim={330 180 330 160}, clip]{Figures/method/contact_body.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Contact problem, the contact bodies' shape is important since two curved surfaces can directly use Hertz's theory }
+  \label{fig:contact_bodies}
+\end{figure}
+
+In Figure \ref{fig:contact_bodies}, irregularly shaped bodies may exhibit a gap. A gap greater than zero indicates that the bodies are not in contact. When the gap $g$ is less than or equal to zero, a force is applied between the two bodies. The Lagrange method introduces a new variable in the variation form of elasticity to precisely enforce the contact constraints. As shown in reference \cite{jiang_combined_1988}
+\begin{align}
+    Ku + G^T \lambda = f \\
+    Gu - g = 0 \label{lagrange contact} \\
+    g = u_{n1} - u_{n2},
+\end{align}
+where $K$ is the global stiffness matrix, $u$ is the displacement, $\lambda$ is the Lagrange multiplier, whose physical meaning is the contact force. $f$ is the contact force. If it is zero, then this is a classical elastic equation without contact. $\lambda$ is typically unknown beforehand. $G$ is the matrix that includes initial gap sizes in both normal and tangential directions. Equation \ref{lagrange contact} serves as a strict constraint ensuring that there is no penetration between the two bodies. The variable $g$ represents the gap vector, while $u_{n1}$ and $u_{n2}$ are the normal displacements of the two surfaces. Although the Lagrange method offers high accuracy, incorporating equation \ref{lagrange contact} renders it computationally expensive. An alternative approach is the penalty methods, which is more cost-effective in terms of computation.
+
+The penalty method does not introduce new constraints or unknown variables. It assumes that the contact between two bodies is governed by a virtual penalization, and the contact force is calculated using a virtual spring and the penetration depth. The relationship can be expressed as
+\begin{align}
+   p_n = k_p g,
+\end{align}
+where $p_n$ is the contact pressure, $k_p$ is the virtual penalty stiffness, and $g$ is the gap vector, which can be negative due to penetration. In the Lagrange method, $g$ must be equal to or greater than 0. Using this virtual penetration, we can directly calculate the contact force. This penetration term can be incorporated into the linear form of the elastic equation as
+
+\begin{align}
+& \int_\Omega  (\lambda \text{tr}(\epsilon) \text{I} + 2\mu \boldsymbol{\epsilon} - \alpha(3\lambda + 2\mu)(T - T_0) \text{I} ) : \nabla v d x   \nonumber \\
+& = \int_\Omega f\cdot v d x + \int_{\partial\Omega} T\cdot v d s
++ \int_{\partial\Omega} k_pg \cdot v ds     \quad \forall v \in V.   \label{elastic}
+\end{align}
+%
+Equation \ref{elastic} is the elasticity equation in its variation form, incorporating both thermal expansion and the penalty method to address the contact problem. The gap vector $g$ needs to be recalculated at each time step due to deformation.
+
+The next phenomenon  modeled is wear. Wear is associated with the contact topology and influences the distribution of contact pressure. The calculation of wear is based on Archard's Equation \cite{archard_contact_1953} as 
+\begin{align}
+V = K \frac{W d}{H},
+\end{align}
+where $V$ is the wear volume (m$^3$), $W$ is the normal load (N), $d$ is the traveled distance (m), $H$ is the hardness of the wearing body (N/m$^2$) and $K$ is the wear coefficient (non-dimensional). In this study, it is assumed that wear occurs only on the brake pad, as the hardness of the brake disc is significantly higher than that of the brake pad. The wear rate coefficient $\dot{W}$ (usually cm$^3$/kJ) is determined from measurements, and a non-dimensional wear rate $K$ is defined as
+\begin{align}
+\dot{W} = \frac{V}{W d} = \frac{K}{H}.
+\end{align}
+
+The above equations are all solved in the FEniCSx platform \cite{baratta_dolfinx_2023}\cite{scroggs_basix_2022}\cite{alnaes_fenics_2015}.
+The code is available in \cite{zhang_thermal_2025}.
+
+\subsubsection{Error analysis of finite element method}
+How to ensure reliable simulation results is always a challenge. In addition to comparing with experimental data, there are numerical ways to improve the accuracy. These ways mainly include mesh sensitivity analysis and error estimation.
+
+Since the finite element results are approximate, they inherently contain errors. There are various methods to formulate these errors, such as residual error or Zienkiewicz-Zhu error estimates. Below is the introduction to residual error, which is widely calculated. Let us start with the Poisson equation 
+\begin{equation}
+    - \nabla^2u = f,
+\end{equation}
+where $u$ is the exact solution, $f$ is the right hand function, then the residual $R$ is 
+\begin{equation}
+    R = f + \nabla^2u_h,
+\end{equation}
+where $u_h$ is the approximate solution. The residual $R$ per element is 
+\begin{equation}
+    R_k^2=h_k^2 \parallel  f+\nabla^2u_h  \parallel ^2_{L^2(k)} 
+    + \frac{1}{4}h_k \parallel [n \cdot \nabla u_h] \parallel^2_{L^2{(\partial K/ \partial \Omega)}},
+\end{equation}
+where $k$ is the element, $h$ is the element size, $u_h$ is the numerical solution, $L^2$ is a type of norm. It is calculated as $ (\int_{0}^{1} (u-u_h)^2 dx )^{1/2}$. $n$ is the normal direction of the element, $\Omega$ is the boundary of the element. The first item $h_k^2 \parallel  f+\nabla^2u_h  \parallel ^2_{L^2(k)}$ describes the element residual in second order. The second item $\frac{1}{4}h_k \parallel [n \cdot \nabla u_h] \parallel^2_{L^2{(\partial K/ \partial \Omega)}}$ represents the jump residual, which is induced by the discontinuity in the normal component of the flux or stress when crossing the interface of two elements. The residual error benefits the adaptive mesh since it provides the residual of each element. In general, a simulation solver with a global tolerance residual is sufficient.
+
+Another practical approach is mesh sensitivity analysis, also known as mesh convergence studies. In transient studies, this involves analyzing time step convergence. The main idea is to refine either the mesh or the time step to check the stability of the results. This type of sensitivity analysis is typically regarded as a standard process in finite element analysis.
+
+\subsection{Simulation scenarios}
+In this section, numerical methods are applied to predict the temperature of railway brake discs. The simulation mainly focuses on the processes of heat generation and heat dissipation. 
+
+\begin{align}
+     - \int_{\partial \Omega} (k\nabla T v) \cdot \vec n \ ds  = &\nonumber
+     \int_{\partial \Omega} qv ds 
+     + \int_{\partial \Omega} h(T-T_a)v ds \\
+     &+ \int_{\partial \Omega} \epsilon\sigma(T^4-T_a^4)v ds, 
+     \label{euler forward60}
+\end{align}
+In Equation \ref{euler forward60}, the term related to heat generation is represented by the heat source $q$, while heat dissipation is associated with the heat transfer coefficient $h$ and the radiation emissivity $\sigma$. It is important to note that this equation applies specifically to the surface, or boundary, of railway brake discs. The inner part of brake discs only conducts heat. Based on Equation \ref{euler forward60}, the challenge lies in accurately modelling the values of $q$ and $h$.
+
+Most studies calculate the heat flux using formula $ E = \frac{1}{2} m V_0^2$, where $E$ is the total kinetic energy of the train, or braking energy (J), $m$ is the mass of the train (kg), and $V_0$ is the initial velocity (m/s). Assuming that all of the kinetic energy is converted into thermal energy, the heat flux to the brake discs can be estimated as
+\begin{equation}
+q_d = \xi\frac{ \partial Q }{\partial t} = \xi m  V_0^2 (\frac{t_b -t}{t_b^2}),
+\end{equation}
+where $q_d$ is the heat flux in brake disc (W/m\textsuperscript{2}), $\xi$ is the heat partition coefficient, $Q$ is the thermal energy (J), $t$ is the instantaneous time during braking process (s), and $t_b$ is the total braking time (s). Another way to calculate the heat flux is based on friction
+\begin{equation}
+q_d = \xi F_{\mu} V =  \xi\mu P A_d V,
+\label{eq:fricito_heat}
+\end{equation}
+where $F_\mu$ is the friction force (N), $P$ is the local contact pressure between the brake pad and disc (Pa), $A_d$ is the friction contact area of the brake pad (m\textsuperscript{2}), and $\mu$ is the coefficient of friction.
+
+There are also models that utilize heat flux based on experimental results \cite{goo_study_2018}, as well as those that make certain assumptions, such as using a Fourier series \cite{voortman_thermomechanics_2024}. Apart from equation \ref{eq:heat_conduction}, most methods assume complete contact between brake pads and discs, neglecting the realities of contact areas and contact pressures. However, studies in tribology indicate that the actual contact area is only about 20\% of the total friction surface of the brake pad \cite{eriksson_nature_2002}. This reduction is due to the roughness and deformation of both the brake pads and discs. The interface between the brake pad and disc is constantly changing, making it challenging to predict the actual contact area accurately. Numerous studies related to this topic have been conducted, see e.g. \cite{kim_thermal_2008}, which assumes variable pressure, thereby providing a more precise thermal stress distribution. Variable contact areas lead to differing contact pressures, resulting in complex heat flux inputs. The heat flux is critical to the thermal analysis of brake discs, as this input directly influences the temperature. Given the background above, it is important to compare various popular modeling methods. Specifically, it is interesting to determine whether these modeling processes account for thermal expansion and wear, as these factors significantly contribute to brake pad deformation and consequently affect contact areas and pressures.
+
+Another essential part of modeling heat transfer in railway brake discs is heat dissipation. This process includes heat distribution between the brake pads and discs, as well as heat convection and radiation. For the heat convection coefficient, many studies are based on empirical equations \cite{dufrenoy_prediction_1995}\cite{vernersson_thermally_1999}. Please review Paper B for more details. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Data-driven model}
+Section \ref{sec:numerical_model} discusses numerical modelling, specifically focusing on solving partial differential equations. This kind of model can be described mathematically. However, many questions cannot be easily expressed in mathematical terms. Nevertheless, when dealing with projects that have a substantial amount of data, patterns can emerge from the data set. Machine learning is particularly useful for analyzing such tasks. In this section, a machine learning model that has been developed during the thesis work is described. 
+
+Machine learning includes two main types: supervised learning and unsupervised learning. The key distinction between them lies in whether the input data includes labeled output pairs. Most machine learning tasks fall under supervised learning, which we will focus on. Machine learning models can be further classified into two main types based on the nature of the data: classification problems or regression problems \cite{james_introduction_2023}. This classification depends on whether the data is continuous or discrete. If the data consists of discrete categories or classes, such as "cat" or "dog", it is a classification problem. In this scenario, the machine learning algorithm outputs probabilities to determine the most likely category based on the highest probability. Conversely, if the data consist of continuous values, such as the temperature of brake discs, the model's output is also a continuous value.
+
+\subsubsection{Artificial neural network}
+
+Machine learning includes a variety of methods, such as Bayesian, support vector machines, decision trees, and artificial neural networks \cite{james_introduction_2023}. Each method has its own advantages and disadvantages. Support vector machines, for example, can be computationally expensive, while decision trees are prone to overfitting. The Bayesian method assumes feature independence. Among these methods, artificial neural networks are the most popular due to their high accuracy, although they can be difficult to tune effectively. In this section, we will focus on artificial neural networks.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={20 10 20 10 }, clip]{Figures/method/ann/ann.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network}
+  \label{fig:ann}
+\end{figure}
+
+Artificial neural networks primarily consist of multiple layers, activation functions, loss functions, and the backpropagation technique. Figure \ref{fig:ann} is a simplified artificial neural network with a single input, one layer, and one output. The process of adding layers functions like a summation, where the output is obtained by summing the inputs. This operation is linear, as
+
+\begin{equation}
+    layer\ output =  input * weight +bias.
+\end{equation}
+
+The next step is to apply the activation function. This function determines the output and decides whether to proceed to the next layer or terminate the operation. There are various types of activation functions. One of the most popular is the rectified linear activation function(ReLU). It is favored for being non-linear and having a simple structure as
+
+\begin{equation}
+y = 
+\begin{cases}
+x & \text{if } x > 0 \\
+0 & \text{if } x \leq 0.
+\end{cases}
+\end{equation}
+
+Figure \ref{fig:activation} illustrates that the ReLU is highly flexible in response to changes in weights and bias. More complex changes will be introduced later in this section.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth, trim={20 20 30 30 }, clip]{Figures/method/ann/activation.pdf}
+  \captionsetup{justification=centering} 
+  \caption{The Rectified Linear Activation Function (ReLU) inactivates outputs below 0 and activates those above 0. The shape of the ReLU can be adjusted using different weights and biases.}
+  \label{fig:activation}
+\end{figure}
+
+Loss is used to calculate the error of the model and is commonly referred to as the cost function. For classification problems, the entropy function is often used. This function is based on Claude Shannon's information theory. In contrast, for regression problems, the root mean square is typically used as the loss function.
+
+Backpropagation is about tuning the weights and biases in order to minimize errors. The core algorithm of backpropagation is to calculate the derivatives of the weights and biases with respect to the loss. This information is then used to adjust the values of weights and biases for the next training iteration, thereby minimizing the error. The complete cycle from input to output, followed by backpropagation and optimization of weights and biases, is referred to as an epoch. For more details, please refer to \cite{harrison_neural_nodate}.
+
+Here is an example of how a neural network can represent a cosine function. It presents the meaning of different weights and biases. The right side of Figure \ref{fig:ann} is a cosine function that has been discretized into 12 segments. Now we focus on using neural nodes to represent the first segment. Figure \ref{fig:ann1} shows that when the weight and bias are set to 0, the output remains inactive. As we progress from Figure \ref{fig:ann1} to Figure \ref{fig:ann6}, the activation function changes, and finally it is close to the first segment of the cosine function. This process illustrates how neural networks work to present the real cosine model. 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={20 75 20 10 }, clip]{Figures/method/ann/ann1_1.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 1, the red numbers mean multiply, black numbers mean add. If the input is 0, then all outputs equal to 0, so it is inactive. (0*0+0)*0+0 =0. }
+  \label{fig:ann1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={120 440 60 170}, clip]{Figures/method/ann/ann2.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 2, assume input is 0, then (0*0.3+0)*1+0 =0. This function is activated if input $x > 0$.}
+  \label{fig:ann2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={115 160 60 440}, clip]{Figures/method/ann/ann2.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 3, assume input is 0, then (0*0.3+0)*(-1)+0 =0. This function is inactivated for all input.}
+  \label{fig:ann3}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={120 440 50 140}, clip]{Figures/method/ann/ann3.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 4, assume input is 0, then (0*0.3+0)*(-1)+0.3 =0.3. This function is activated for $0<x<1$.}
+  \label{fig:ann4}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={120 170 50 420}, clip]{Figures/method/ann/ann3.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 5, assume input is 0, then ((0*0.3+0)*(-10)+0.3)*1 =0.3, when input is 0.1, the output is 0. This function only activates if $0<x<0.1$.)}
+  \label{fig:ann5}
+\end{figure}
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth, trim={120 130 60 425}, clip]{Figures/method/ann/ann4.pdf}
+  \captionsetup{justification=centering} 
+  \caption{Artificial neural network 6}
+  \label{fig:ann6}
+\end{figure}
+
+After Figure \ref{fig:ann2}, the activation function is almost aligned with the first segment but needs to be shifted upward. Then we receive help from the bottom node, which contributes a bias of 0.8, resulting in the entire activation function shifting upward. It should be noted that in Figure \ref{fig:ann6}, the activation line exhibits a significant error compared to the cosine function. This error can be minimized by adjusting the weights and increasing the number of nodes. For demonstration purposes, the current activation function is acceptable. 
+
+Now we only have the first activation function, which activates only when $0<x<0.1$. Then, for the following nodes, the activation function can represent the second segment and so on. In real-world problems, it often involves hundreds of nodes and multiple layers to enhance accuracy.
+
+
+\subsubsection{Simulation scenarios}
+
+
+One reason to develop a data-driven model is that the finite element method(FEM) model is relatively slow when using small time steps and requires numerous inputs that are not easily accessible. In contrast, a data-driven model may operate with fewer inputs.
+
+Based on the experimental work described in Section \ref{sec:exe}, temperature data for the brake disc has been collected. All data is available at \href{https://github.com/yanjun96/pdc_fem_cfd_python_cpp/tree/main/project/brake/data}{github:yanjun96}. The total dataset includes 12 full tests, with the main parameters of each test including brake force, initial velocity, coefficient of friction, and braking time. The temperature is the primary measured data.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}cccc}
+      \toprule
+      \makecell{\text{Case}} & 
+      \makecell{\text{Force} \\ \text{(kN)} } & 
+      \makecell{\text{Velocity}\\\text{(km/h)}} & 
+      \makecell{ \text{Coefficient of} \\ \text{friction} \boldmath{$\mu$}} & 
+      \makecell{\text{Braking Time}\\ \text{(s)}} \\
+      \midrule
+       1  & 23 & 50  & 0.408 & 12 \\
+       2  & 23 & 80  & 0.383 & 22.1 \\
+       3  & 23 & 120 & 0.374 & 35.7 \\
+       4  & 23 & 160 & 0.376 & 49.1 \\
+       5  & 23 & 200 & 0.381 & 61.8 \\
+       6  & 23 & 250 & 0.383 & 78.4 \\
+       7  & 23 & 50  & 0.379 & 12.5 \\
+       8  & 23 & 80  & 0.379 & 22.5 \\
+       9  & 23 & 120 & 0.380 & 35.3 \\
+      10  & 23 & 160 & 0.387 & 47.8 \\
+      11  & 23 & 200 & 0.396 & 60 \\
+      12  & 23 & 250 & 0.393 & 76.8 \\
+      \bottomrule
+    \end{tabular*}
+    \caption{Braking performance under various velocities and coefficients of friction}
+    \label{tab:braking_data}
+\end{table}
+
+
+The dataset consists of 10 training datasets and 1 validation dataset. The last dataset, referred to as the 12th dataset, is used for comparison with FEM results. The input X dimension shape is (11, 4), and the output Y shape is (11, target length). The target length is self-defined because the temperature sample lengths vary from 10,666 to 43,664 across different datasets. To standardize these lengths, interpolation is applied to achieve uniformity with the training dataset. 1000 is the target length for all datasets because a short length can reduce training cost. The input X dimension can be (11, 3) because one X variable is braking forces which is constant for all datasets.
+
+Addressing a time series-related regression problem requires maintaining information over specific periods. Traditional Deep Neural Networks(DNNs) often encounter a gradient vanishing issue when dealing with long-term dependencies. However, Long Short-Term Memory (LSTM) networks can effectively address this issue due to its gating mechanisms \cite{sherstinsky_fundamentals_2020}. For the training model in this thesis, there are 6 layers:
+\begin{enumerate}
+    \item Input layer(keras.Input(shape=(4,)))
+    \item Dense layer(layers.Dense(128, activation='relu'))
+    \item Dropout layer(layers.Dropout(0.2))
+    \item RepeatVector layer(layers.RepeatVector(target length))
+    \item LSTM layer(Layers.LSTM(64, return sequences=True))
+    \item Output layer(layers.TimeDistributed(layers.Dense(1)))
+\end{enumerate}
+
+The validation split is set at 0.1, meaning that it uses a single dataset, because of a total of 11 training datasets. The loss function is the mean square value for this time series problem. Our study uses TensorFlow for training, which is an open-source software library. All data and training models can be found \hyperlink{https://github.com/yanjun96/pdc_fem_cfd_python_cpp/blob/main/project/brake/nerual/deepseek/resample_length.ipynb}{in https://github.com/yanjun96/}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experiment} \label{sec:exe}
+
+Full-scale experiments have been conducted to validate the FEM model. The experimental data also serve as input for the data-driven model. The experiment follows the UIC 541-3 standard \cite{international_union_of_railways_uic_2010}. For more details, please refer to the case of sintered material at a speed of 160 km/h.
+
+ \subsection{Measuring system}
+
+\begin{figure}[htbp]
+     \centering
+     \includegraphics[width=0.9\linewidth]{Figures//method/mehod_test rig.png}
+     \captionsetup{justification=centerlast}  % Center the caption text
+     \caption{Full scale railway brake test rig (schematic)}
+     \label{fig:test_rig_schematicl}
+ \end{figure}
+
+The thermocouples mainly measure the temperature of the brake disc. The test rig consists of a DC motor, flywheels, a brake pad, and a brake disc, as shown in Figure \ref{fig:test_rig_schematicl}. The maximum power of the motor is 450 kW, and its maximum torque is 4000 N·m. The brake pressure in the reservoir ranges from 0 to 10 bar. The experimental procedure mainly includes four steps. The first is preparation, which involves testing the brake pads and brake discs to ensure they meet thermal and mechanical requirements. The test rig must also be calibrated during this phase. The second step is the initialization of the test, where the ambient temperature is adjusted and the brake pressure is applied. The third step involves monitoring and data collection. The final step is data analysis, which may require repeated experiments. All procedures are carried out in accordance with the International Union of Railways(UIC) standard 541-3, B.1 test program No.1 \cite{international_union_of_railways_uic_2010}.
+
+\begin{figure}
+     \centering
+     \includegraphics[width=0.9\linewidth]{Figures//method/method_actural test.png}
+     \captionsetup{justification=centerlast}  % Center the caption text
+     \caption{Actual brake test rig }
+     \label{fig:test_rig_real}
+ \end{figure}
+
+ \begin{figure}
+     \centering
+     \includegraphics[width=0.7\linewidth]{Figures/method/method_thermalcouples.png}
+     \captionsetup{justification=centerlast}  % Center the caption text
+     \caption{Location of brake disc thermocouples, two sides }
+     \label{fig:test_thermalcouples}
+ \end{figure}
+
+As shown in Figure \ref{fig:test_thermalcouples}, there are a total of six thermocouples used to measure the temperature of the brake disc. These thermocouples are positioned beneath the contact surface. To reduce computational cost, a symmetric model is used in the simulation, which only uses data from T1, T2, and T3 points. Brake lag is the time it takes for the brake pressure to increase from 0\% to 95\% of the target pressure. In our test, the brake lag is around 4±0.2 s, which in accordance with the UIC 541-3 standard \cite{international_union_of_railways_uic_2010}.
+
+ The error in the test is mainly from the uncertainty of measurement equipment, which affects the following measured data: temperature (±1000 °C, ±0.5\%), velocity (±2600 rpm, ±0.1\%), torque (±35000 Nm, ±0.4\%), and pressure (1-10 Bar, ±0.5\%). Measurement errors are unavoidable. Based on these figures, the uncertainty of the measurement is 0.82\% according to the root-sum-square method, as shown in
+
+\begin{equation}
+     U_{\text{total}} = \sqrt{
+\left( \frac{\Delta T}{T} \right)^2 +
+\left( \frac{\Delta v}{v} \right)^2 +
+\left( \frac{\Delta M}{M} \right)^2 +
+\left( \frac{\Delta p}{p} \right)^2 }.
+\label{equ:error}
+\end{equation}
+
+\end{document}

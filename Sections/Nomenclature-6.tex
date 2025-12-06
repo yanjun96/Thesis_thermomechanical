@@ -1,0 +1,77 @@
+\documentclass[../main.tex]{subfiles}
+ 
+\begin{document}
+
+\makenomenclature
+
+\section*{General Parameters}
+\begin{tabular}{ll}
+$t$ & Time [s] \\
+$x, y, z$ & Spatial coordinates [m] \\
+\end{tabular}
+
+\section*{Thermal Parameters}
+\begin{tabular}{ll}
+$T$ & Temperature [K] \\
+$T_0$ & Reference temperature [K] \\
+$k$ & Thermal conductivity [W/m·K] \\
+$c_p$ & Specific heat capacity [J/kg·K] \\
+$q$ & Volumetric internal heat generation [W/m$^3$] \\
+$\alpha$ & Thermal expansion coefficient [1/K] \\
+$h$ & Convection heat transfer coefficient [W/m$^2$·K] \\
+$\sigma$ & Stefan–Boltzmann constant [$5.6703 \times 10^{-8}$ W/m$^2$·K$^4$] \\
+$\epsilon$ & Emissivity [-] \\
+\end{tabular}
+
+\section*{Mechanical Parameters}
+\begin{tabular}{ll}
+$u, \vec{u}$ & Displacement vector field [m] \\
+$\epsilon$ & Strain tensor [-] \\
+$\sigma$ & Stress tensor [Pa] \\
+$\lambda$ & Lamé’s first parameter [Pa] \\
+$\mu$ & Lamé’s second parameter (shear modulus) [Pa] \\
+$f, \vec{f}$ & Body force per unit volume [N/m$^3$] \\
+$\rho$ & Material density [kg/m$^3$] \\
+$\nabla \cdot \vec{u}$ & Volumetric strain [-] \\
+$\nabla^2 \vec{u}$ & Laplacian of displacement [1/m] \\
+$\frac{\partial^2 \vec{u}}{\partial t^2}$ & Acceleration [m/s$^2$] \\
+\end{tabular}
+
+\section*{Fluid Dynamics}
+\begin{tabular}{ll}
+$p$ & Pressure [Pa] \\
+$\vec{u}$ & Velocity field [m/s] \\
+$\mu$ & Dynamic viscosity [Pa·s] \\
+\end{tabular}
+
+
+\section*{Wear and Contact Parameters}
+\begin{tabular}{ll}
+$F_p$ & Normal force [N] \\
+$F_f$ & Friction force [N] \\
+$\mu$ & Coefficient of friction [-] \\
+$A$ & Contact area [m$^2$] \\
+$V$ & Wear volume [m$^3$] \\
+$W$ & Normal load [N] \\
+$d$ & Sliding distance [m] \\
+$H$ & Hardness [Pa] \\
+$K$ & Wear coefficient [-] \\
+\end{tabular}
+
+\section*{Brake System Parameters}
+\begin{tabular}{ll}
+$a$ & Centre distance [mm] \\
+$P$ & Frictional power [W] \\
+$q$ & Heat flux [W/m$^2$] \\
+$Q_{\text{remove}}$ & Heat needed to remove ice [J] \\
+$m_{\text{ice}}$ & Mass of ice [kg] \\
+$R_{\text{w}}, R_{\text{ice}}$ & Thermal resistance of wheel and ice [K/W] \\
+\end{tabular}
+
+\section*{Efficiency}
+\begin{tabular}{ll}
+$\eta$ & Efficiency [-] \\
+\end{tabular}
+
+\printnomenclature
+\end{document}
